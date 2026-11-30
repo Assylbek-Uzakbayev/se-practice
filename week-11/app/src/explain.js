@@ -44,14 +44,19 @@ export async function explainAvailability(input, adapter = mockAdapter, timeoutM
   const request = validatedInput(input);
   const fallback = { ...mockAdapter(request), isFallback: true };
 
+  let timeout;
   try {
     const response = await Promise.race([
       Promise.resolve().then(() => adapter(request, SYSTEM_INSTRUCTION)),
-      new Promise((resolve) => setTimeout(() => resolve(null), timeoutMs)),
+      new Promise((resolve) => {
+        timeout = setTimeout(() => resolve(null), timeoutMs);
+      }),
     ]);
     const explanation = acceptedExplanation(response, fallback.explanation);
     return explanation ? { explanation, isFallback: false } : fallback;
   } catch {
     return fallback;
+  } finally {
+    clearTimeout(timeout);
   }
 }
