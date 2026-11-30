@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ROOMS, describeRoom, formatBookings } from './data';
+import { ROOMS, describeRoom, formatBookings } from './rooms';
 import { canBook } from './booking';
 import { checkAvailability } from './checker';
 import { hhmmToMinutes, minutesToHHMM } from './timeUtils';

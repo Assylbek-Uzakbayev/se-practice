@@ -8,6 +8,7 @@ export const ROOMS = [
     id: 'r1',
     name: 'Room 101 — CS Lab',
     capacity: 30,
+    equipment: ['projector', 'whiteboard'],
     blocked: false,
     bookings: [
       { start: 9 * 60, end: 10 * 60, label: 'Intro to Algorithms' },
@@ -18,6 +19,7 @@ export const ROOMS = [
     id: 'r2',
     name: 'Room 142 — Lecture Hall',
     capacity: 120,
+    equipment: ['projector'],
     blocked: false,
     bookings: [
       { start: 11 * 60, end: 12 * 60, label: 'Open Lecture' },
@@ -27,6 +29,7 @@ export const ROOMS = [
     id: 'r3',
     name: 'Room 205 — Seminar Room',
     capacity: 18,
+    equipment: ['whiteboard', 'conference camera'],
     blocked: true, // AC3: blocked room
     bookings: [
       { start: 10 * 60, end: 11 * 60, label: 'Maintenance Window' },
@@ -36,6 +39,7 @@ export const ROOMS = [
     id: 'r4',
     name: 'Room 310 — Project Studio',
     capacity: 24,
+    equipment: ['projector', 'whiteboard', 'conference camera'],
     blocked: false,
     bookings: [
       { start: 15 * 60, end: 16 * 60, label: 'Capstone Workshop' },
@@ -43,6 +47,8 @@ export const ROOMS = [
     ],
   },
 ];
+
+export const EQUIPMENT = [...new Set(ROOMS.flatMap((room) => room.equipment))];
 
 export function describeRoom(r) {
   return `${r.name} · seats ${r.capacity}${r.blocked ? ' · blocked' : ''}`;
