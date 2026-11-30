@@ -324,6 +324,4 @@ I verified the capacity boundary with fixed fixtures and checked that selecting 
 
 The tests influenced the order of the work. I checked the filter first, then tested room lookup, and only then connected the page. That made it easier to separate a filtering mistake from a booking mistake. Next I would define how to share the decision and feedback conditions without disturbing the original interface. I would also test additional browsers at a narrow width, since my screenshots came from Chromium.
 
-## 11. Қорғауға арналған қысқа сөз
 
-Бұл жұмыста мен Smart Campus жобасына төрт бөлмеден тұратын каталог қостым. Пайдаланушы адам санын және қажет жабдықты таңдайды. Тізімде сыйымдылығы жеткілікті және таңдалған жабдықтың бәрі бар бөлмелер ғана қалады. Бөлмені ауыстырғанда ескі нәтиже өшеді, ал келесі тексеріс жаңа бөлменің кестесін қолданады. Мысалы, 11:30–12:30 аралығында 101-бөлме бос, ал 142-бөлмеде сол уақытта бронь бар. Осы екі нәтижені скриншотпен көрсеттім. Бөлме деректерін, сүзгіні және брондау ережесін бөлек модульдерге бөлдім. Бұрынғы 19 тест сақталды, жаңа тесттермен бірге 32 тексеріс өтті.
