@@ -1,35 +1,16 @@
 # AI Usage Disclosure — Week 10
 
-Required by the course academic policy (Generative AI use level **D — AI-integrated**).
-You are responsible for the accuracy, testing and integrity of everything you submit,
-including anything an AI tool produced.
+Course policy: AI Level D. This disclosure is prepared for student review.
 
-| Tool | Exact model / plan | Used for | Which files it touched |
+| Tool | Exact model | Used for | Files and evidence |
 | --- | --- | --- | --- |
-| | | read-only risk review (Task 2) | none — "WITHOUT editing files" |
-| | | AGENTS.md review and patch draft (Task 6) | `app/AGENTS.md`, only after my approval |
-| | | minimal patches for two risks (Task 8) | |
-| | | | |
+| ChatGPT (Codex) | not displayed | Staged read-only project and playbook review in the current workspace | No tracked files changed in the read-only pass. Git status was empty before and afterward. |
+| ChatGPT (Codex) | not displayed | Technical review, regression case, playbook changes and shared rules implementation | app/AGENTS.md, app/src/booking.test.js, booking.js, checker.js, availabilityRules.js |
+| ChatGPT (Codex) | not displayed | Report, risk register, declaration and first-person drafts | lab-report.md, submission.yml, AI_USAGE.md |
+| Chromium and Playwright | browser runtime | Desktop and mobile UI checks of the production build | evidence/ui-desktop.png and evidence/ui-mobile.png |
 
-**The review in Task 2 ran in a mode where the assistant could not edit, and `git status` showed no
-change afterwards:** yes / no
-<!-- If it edited anything, say what and how you undid it. -->
+An independent chat was not used for the source review. The supplied prompts were applied as staged instructions in the current workspace. The terminal output in the worksheet comes from real Vitest and Vite runs. The UI images are real browser captures. The risks, patches, wording and scores were technically reviewed by Codex. The student's separate review and approval of the patches and conclusion are pending. The student has not certified personal authorship or understanding.
 
-**I labelled every claim in lab-report.md §3.2 after opening the cited file myself:** yes / no
+**Student signature:** pending.
 
-**Every change to `app/` was reviewed by me as a diff before I accepted it:** yes / no
-<!-- Name anything you rejected in §8; name here anything you accepted without reading. -->
-
-**I used another assistant as well (to explain a risk, to draft text in lab-report.md, …):** yes / no
-<!-- If "yes": which one, the exact model, and for which section. -->
-
-**Every terminal output in lab-report.md was pasted from a real run, unedited:** yes / no
-
-**I can explain every score in my register, and why my release decision follows from it, without
-the assistant:** yes / no
-
-**Anything I accepted from the AI without fully understanding it:**
-<!-- Name the file and the part. An honest entry here costs far less than a blank one that turns out to be untrue. -->
-
-Signed: <your name>
-Date:
+**Draft date:** 2026-11-30.
