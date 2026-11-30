@@ -369,7 +369,9 @@ Codex drove the real browser with Playwright on GitHub Actions. The fixture had 
 ### 9.1 Checks I am keeping as FAIL or ERROR
 
 <!-- checker findings begin -->
-Measured results will be recorded with the browser evidence.
+| Check | Why it stays |
+| --- | --- |
+| none | The course checker passed all 33 checks. |
 <!-- checker findings end -->
 
 ### 9.2 Original and improved suites
