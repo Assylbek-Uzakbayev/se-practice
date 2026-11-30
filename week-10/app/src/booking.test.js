@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import { canBook } from './booking';
+import { checkAvailability } from './checker';
 
 function request(overrides = {}) {
   return {
@@ -98,4 +99,19 @@ test('BUG-B checking a free non-touching slot leaves bookings unchanged', () => 
   const before = structuredClone(bookings);
   expect(canBook(input)).toBe(true);
   expect(bookings).toEqual(before);
+});
+
+test('R2 AC1: decision and feedback both reject an invalid supplied clock', () => {
+  const input = request({ now: NaN });
+  const room = { blocked: input.blocked, bookings: input.bookings };
+  expect(canBook(input)).toBe(false);
+  expect(checkAvailability({
+    room,
+    start: input.start,
+    end: input.end,
+    currentMinutes: input.now,
+  })).toEqual({
+    available: false,
+    reasons: ['Start time must be after the current time.'],
+  });
 });
