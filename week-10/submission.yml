@@ -1,0 +1,52 @@
+schema: 1
+week: "10"
+
+student:
+  name: "Uzakbayev Assylbek"
+  student_id: "24B032082"
+  github: "Assylbek-Uzakbayev"
+
+assistant:
+  tool: "ChatGPT (Codex)"
+  model: "not displayed"
+  environment: "chat"
+
+project:
+  starting_point: "week-08"
+  baseline_commit: "a141fff"
+  language: "js"
+  vitest: "3.2.4"
+
+counts:
+  claims_challenged: 6
+  risks_registered: 5
+  risks_confirmed: 4
+  tests_final: 20
+  agents_lines_changed: 12
+
+audit:
+  level: 0
+
+decision:
+  top_two: [R1, R2]
+  mitigated: [R1, R2]
+  release: "conditional"
+
+checker:
+  pass: 31
+  fail: 0
+  error: 0
+  commit: "59d2883"
+  known_fails: []
+
+honesty:
+  review_was_read_only: "yes"
+  agents_patch_approved_by_me: "no"
+  outputs_unedited: "yes"
+  ai_usage_disclosed: "yes"
+
+review_findings:
+  - "R1: the baseline playbook named a missing test script and directed external deployment."
+  - "R2: a non-comparable clock made the decision and feedback disagree until the rules were shared."
+  - "R4: no workflow checks changes on push, so the release stays conditional."
+  - "AC6: Chromium checks exercised feedback at 1280 and 375 pixels."
