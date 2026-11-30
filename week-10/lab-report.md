@@ -571,6 +571,4 @@ The optional background-agent prompt was not used.
 
 I would approve this version for a local classroom demo after someone reviews the changes. R1 fell from 9 to 3 when I replaced the missing command and removed the production deployment instruction from the playbook. R2 fell from 6 to 3 after both entry points began using the same rules. The regression test failed first, then passed with the other nineteen tests. The build also completed, and the Chromium checks showed useful feedback at desktop and mobile widths. The evidence still leaves R4 open because there is no automatic gate for later changes. My condition is that the project owner reviews the diff and reruns the documented commands before merging.
 
-## 11. Қорғауға арналған қысқа сөз
 
-Бұл практикада мен Smart Campus жобасын тексеріп, екі негізгі мәселені қарастырдым. Біріншісі — агентке берілетін нұсқаулықтағы қате командалар. Оларды ауыстырып, тестілеуді міндетті қадам еттім. Екіншісі — бөлменің бос екенін анықтау мен оның себебін көрсету екі бөлек ережемен жұмыс істегені. Жарамсыз уақыт мәнінде екеуі әртүрлі нәтиже беретінін тестпен көрсеттім. Кейін ортақ модульге көшіргенде сол тест те, қалған 19 тест те өтті. Сайтты компьютер мен телефон енінде тексердім. Қорытындым — жобаны сабақтағы демонстрацияға қолдануға болады, ал біріктірер алдында кодты қарап, тестті қайта іске қосу керек.
