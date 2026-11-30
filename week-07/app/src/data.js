@@ -10,7 +10,7 @@ export const ROOMS = [
     capacity: 30,
     blocked: false,
     bookings: [
-      { start: 9 * 60, end: 10 * 60, label: 'Intro to Algorithms' },
+      { start: 10 * 60, end: 11 * 60, label: 'Intro to Algorithms' },
       { start: 13 * 60, end: 14 * 60 + 30, label: 'Faculty Meeting' },
     ],
   },

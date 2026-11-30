@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react';
 import { ROOMS, describeRoom, formatBookings } from './data';
+import { canBook } from './booking';
 import { checkAvailability } from './checker';
 import { hhmmToMinutes, minutesToHHMM } from './timeUtils';
 
-const DEFAULT_CURRENT = 9 * 60 + 15; // 09:15 — fictional "now"
+const DEFAULT_CURRENT = 9 * 60; // 09:00 — fictional "now"
 
 export default function App() {
-  const [currentStr, setCurrentStr] = useState(minutesToHHMM(DEFAULT_CURRENT));
+  const [currentStr] = useState(minutesToHHMM(DEFAULT_CURRENT));
   const [roomId, setRoomId] = useState('');
   const [startStr, setStartStr] = useState('');
   const [endStr, setEndStr] = useState('');
@@ -24,14 +25,21 @@ export default function App() {
     e.preventDefault();
     const start = hhmmToMinutes(startStr);
     const end = hhmmToMinutes(endStr);
-    const decision = checkAvailability({
+    const available = selectedRoom !== null && canBook({
+      start: start ?? NaN,
+      end: end ?? NaN,
+      now: currentMinutes,
+      blocked: selectedRoom.blocked,
+      bookings: selectedRoom.bookings,
+    });
+    const reasons = available ? [] : checkAvailability({
       room: selectedRoom,
       start,
       end,
       currentMinutes,
-    });
-    setErrors(decision.available ? [] : decision.reasons);
-    setResult(decision); // AC5: decision only, existing booking data untouched.
+    }).reasons;
+    setErrors(reasons);
+    setResult({ available });
   }
 
   function handleReset() {
@@ -132,7 +140,7 @@ export default function App() {
           </ul>
         )}
 
-        {result && errors.length === 0 && (
+        {result && (
           <div
             className={`result ${result.available ? 'result-available' : 'result-unavailable'}`}
             role="status"
