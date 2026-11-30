@@ -78,7 +78,11 @@ test('X2 AC4 allows the gap touching two bookings', () => {
 
 test('AC5 checking an available slot preserves bookings', () => {
   const input = request(720, 780);
-  const before = [...input.bookings];
+  const before = structuredClone(input.bookings);
   expect(canBook(input)).toBe(true);
   expect(input.bookings).toEqual(before);
+});
+
+test('X3 AC1 rejects a start one minute before now', () => {
+  expect(canBook(request(539, 570))).toBe(false);
 });

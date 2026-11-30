@@ -1,0 +1,36 @@
+schema: 1
+week: "07"
+student:
+  name: "Uzakbayev Assylbek"
+  student_id: "24B032082"
+  github: "Assylbek-Uzakbayev"
+assistant:
+  tool: "ChatGPT (Codex)"
+  model: "not displayed"
+project:
+  baseline: "week-06"
+  bolt_url: "not-shared"
+  vitest: "3.2.4"
+counts:
+  tests_first: 17
+  tests_final: 18
+  first_run_failed: null
+  review_decisions: 3
+  mutants_detected: 3
+checker:
+  pass: null
+  fail: null
+  error: null
+  commit: null
+  known_fails: null
+assumptions:
+  invalid_existing_booking: "returns-true"
+review_findings:
+  - "T06 kept its original true expectation because AC2 permits bookings of exactly 120 minutes."
+  - "AC5 now uses a deep snapshot to catch mutation inside the existing booking object."
+  - "M2 is detected by T01, T08 and X2 in the direct JavaScript assertion run."
+honesty:
+  first_suite_unedited: yes
+  outputs_unedited: yes
+  mutants_restored: yes
+  ai_usage_disclosed: yes
