@@ -1,5 +1,25 @@
-' diagrams/after.puml — the same view of your FINAL code. It must show rooms, booking, filter
-' and the UI (App and any components), with an arrow for each import. Replace this stub.
-'
 @startuml
+title Smart Campus - SIS 04 runtime modules
+component "main.jsx" as Main
+component "App.jsx" as App
+component "styles.css" as Styles
+component "RoomFilters.jsx" as FiltersUI
+component "RoomCatalog.jsx" as CatalogUI
+component "rooms.js" as Rooms
+component "filter.js" as Filter
+component "booking.js" as Booking
+component "checker.js" as Checker
+component "timeUtils.js" as Time
+Main --> App
+Main --> Styles
+App --> FiltersUI
+App --> CatalogUI
+App --> Rooms
+App --> Filter
+App --> Booking
+App --> Checker
+App --> Time
+CatalogUI --> Rooms
+Rooms --> Time
+Checker --> Time
 @enduml

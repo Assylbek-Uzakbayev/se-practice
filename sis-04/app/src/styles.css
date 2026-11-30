@@ -99,6 +99,7 @@ html, body {
 }
 
 input[type="time"],
+input[type="number"],
 select {
   font: inherit;
   font-size: 15px;
@@ -112,6 +113,7 @@ select {
 }
 
 input[type="time"]:focus,
+input[type="number"]:focus,
 select:focus {
   outline: none;
   border-color: var(--primary);
