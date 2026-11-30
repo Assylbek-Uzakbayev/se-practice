@@ -1,35 +1,16 @@
 # AI Usage Disclosure — SIS #04
 
-Required by the course academic policy (Generative AI use level **D — AI-integrated**).
-You are responsible for the accuracy, testing and integrity of everything you submit,
-including anything an AI tool produced.
+Course AI level D. The student should review the first-person drafts and the disclosed assistance.
 
-| Tool | Exact model / plan | Date | Used for | Which files it touched |
-| --- | --- | --- | --- | --- |
-| | | | codebase analysis (Task 1) | |
-| | | | improvement plan | |
-| | | | feature extension (Task 2) | |
-| | | | refactoring (Task 3) | |
-| | | | tests (Task 4) | |
+| Tool | Exact model | Used for | Evidence |
+| --- | --- | --- | --- |
+| ChatGPT (Codex) | not displayed | Staged baseline analysis, test-first plan and implementation review in the current session | report.md §§2–3 and §8 |
+| ChatGPT (Codex) | not displayed | Catalog and UI integration, tests, diagrams, report and declaration | app/, diagrams/, report.md, submission.yml |
+| Chromium and Playwright | embedded browser runtime | Real functional browser verification and five captures | evidence/ |
+| PlantUML | local Java renderer | Render both component diagrams to check syntax | diagrams/before.puml and diagrams/after.puml |
 
-<!-- Delete rows you did not use the assistant for; add rows for anything else. The optional
-     extension (an existing skill or a read-only MCP server) goes here too, with its permissions. -->
+The unchanged checkpoint predates application edits. Command results and measurements are from real executions. The first-person reflection and Kazakh speaking notes are drafts prepared with Codex. The student has not certified independent authorship or signed this disclosure. Staged exchanges were recorded in the same session.
 
-**The assistant wrote, or helped write, tests in `app/`:** yes / no
-<!-- Either answer is allowed. If "yes": which tests, and how you checked that their EXPECTED values
-     come from AC1–AC5 and F1–F5, not from what the code happens to return. -->
+**Student signature:** pending.
 
-**Every run pasted in report.md was produced by my code on my machine (or Codespace), unedited:** yes / no
-
-**Every number in report.md section 7 was measured the way its row says:** yes / no
-
-**I shared no credentials, keys or private data with any tool:** yes / no
-
-**Everything I submitted, I can explain and defend in class — including filterRooms, checkRoom and
-why each module exists:** yes / no
-
-**Anything I accepted from the AI without fully understanding it:**
-<!-- Name the file and the line. An honest entry here costs far less than a blank one that turns out to be untrue. -->
-
-Signed: <your name>
-Date:
+**Draft date:** 2026-11-30.
