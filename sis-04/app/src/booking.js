@@ -8,3 +8,14 @@ export function canBook({ start, end, now, blocked, bookings }) {
   }
   return true;
 }
+
+export function checkRoom(rooms, roomId, { start, end, now }) {
+  const room = rooms.find((candidate) => candidate.id === roomId);
+  return room !== undefined && canBook({
+    start,
+    end,
+    now,
+    blocked: room.blocked,
+    bookings: room.bookings,
+  });
+}
