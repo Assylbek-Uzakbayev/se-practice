@@ -29,15 +29,11 @@ function validatedInput(input) {
   return { roomLabel: roomLabel.trim(), start, end, isAvailable, reasonCode };
 }
 
-function acceptedExplanation(response, input) {
+function acceptedExplanation(response, expectedExplanation) {
   if (typeof response?.explanation !== 'string') return null;
   const text = response.explanation.trim();
-  const sentences = text.split(/[.!?]+/).filter((part) => part.trim());
-  const times = text.match(/\b\d{1,2}:\d{2}\b/g) ?? [];
-  const status = input.isAvailable ? /\bavailable\b/i : /\bunavailable\b/i;
-  if (!text || text.length > 280 || sentences.length > 2) return null;
-  if (!status.test(text) || times.some((time) => time !== input.start && time !== input.end)) return null;
-  return text;
+  // The reason-specific local sentence is the only verified copy. Other prose uses fallback.
+  return text.length <= 280 && text === expectedExplanation ? text : null;
 }
 
 export function mockAdapter(input) {
@@ -53,7 +49,7 @@ export async function explainAvailability(input, adapter = mockAdapter, timeoutM
       Promise.resolve().then(() => adapter(request, SYSTEM_INSTRUCTION)),
       new Promise((resolve) => setTimeout(() => resolve(null), timeoutMs)),
     ]);
-    const explanation = acceptedExplanation(response, request);
+    const explanation = acceptedExplanation(response, fallback.explanation);
     return explanation ? { explanation, isFallback: false } : fallback;
   } catch {
     return fallback;
