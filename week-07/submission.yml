@@ -14,15 +14,15 @@ project:
 counts:
   tests_first: 17
   tests_final: 18
-  first_run_failed: null
+  first_run_failed: 0
   review_decisions: 3
   mutants_detected: 3
 checker:
-  pass: null
-  fail: null
-  error: null
-  commit: null
-  known_fails: null
+  pass: 33
+  fail: 0
+  error: 0
+  commit: "725c7d6"
+  known_fails: []
 assumptions:
   invalid_existing_booking: "returns-true"
 review_findings:
