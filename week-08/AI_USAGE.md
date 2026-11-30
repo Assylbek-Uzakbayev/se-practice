@@ -1,31 +1,24 @@
 # AI Usage Disclosure — Week 08
 
-Required by the course academic policy (Generative AI use level **D — AI-integrated**).
-You are responsible for the accuracy, testing and integrity of everything you submit,
-including anything an AI tool produced.
+The course uses AI level D. This disclosure records the assistance and is pending student review.
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| | | diagnosis without the skill (Task 4) | none — "Do not edit code" |
-| | | diagnosis with bug-detector (Task 5) | none — "Do not edit code" |
-| | | | |
+| ChatGPT | not displayed (signed-out default) | Diagnosis without the skill in a fresh chat | Response exported to evidence/plain-answer.md |
+| ChatGPT | not displayed (signed-out default) | Diagnosis using the same input in a separate prompt-only simulation | Response exported to evidence/skill-answer.md |
+| Codex | not displayed | Adapted the Week 06 app and wrote the baseline and regression tests. Ran the tests, transcribed the skill from the deck, applied the fixes, and prepared the report and declaration. | app/, skills/, evidence/, lab-report.md, AI_USAGE.md, submission.yml |
 
-**`skills/bug-detector/SKILL.md` was typed by me from the deck's text, not generated:** yes / no
+**The student typed SKILL.md by hand:** no. Codex transcribed the deck text and compared the ZIP entry with the source.
 
-**I applied the patches myself, one minimal change per bug, after reviewing what the assistant
-proposed:** yes / no
-<!-- If an assistant edited app/ directly, say which change and how you reviewed it. -->
+**The student applied and reviewed the patches personally:** no. Codex applied the strict overlap comparisons and removed the append in two separate commits. Student review is pending.
 
-**I used another assistant as well (to explain a failure, to draft text in lab-report.md, …):** yes / no
-<!-- If "yes": which one, the exact model, and for which section. -->
+**An assistant drafted the report or explained the failures:** yes. Codex prepared the technical hypotheses, comparison, limitation and draft conclusion. The personal conclusion is pending student authorship.
 
-**Every terminal output in lab-report.md was pasted from a real run, unedited:** yes / no
+**Terminal output in the report came from real runs:** yes. The diagnostic prompts use the relevant T01 portion of the full failure output.
 
-**I can explain both bugs and both fixes — which line, why it was wrong, which test proves the
-fix — without the assistant:** yes / no
+**The student can explain the defects without the assistant:** unconfirmed. Student review is pending.
 
-**Anything I accepted from the AI without fully understanding it:**
-<!-- Name the file and the part. An honest entry here costs far less than a blank one that turns out to be untrue. -->
+**Anything the student accepted without fully understanding it:** pending student review.
 
-Signed: <your name>
-Date:
+**Student signature:** pending  
+**Draft date:** 2026-11-30
