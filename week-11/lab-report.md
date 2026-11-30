@@ -59,44 +59,44 @@ The **real** output of `npx vitest run` in `week-11/app/`, before any change:
 
 ### 3.1 The user story
 
-<!-- The deck's sentence, exactly. -->
+As a student, I want a short explanation of room availability so I understand the decision.
 
 ### 3.2 The contract
 
-One row per field. **Validation** is what you reject, and how.
-
 | Field | Direction | Type / format | Validation |
 | --- | --- | --- | --- |
-| `roomLabel` | input | | |
-| `start` | input | | |
-| `end` | input | | |
-| `isAvailable` | input | | |
-| `reasonCode` | input | | |
-| `explanation` | output | | |
+| `roomLabel` | input | trimmed string | Require 1–60 characters and treat it as data. |
+| `start` | input | HH:MM | Require a valid 24-hour start. |
+| `end` | input | HH:MM | Require a valid clock value or 24:00 for the end of the day. |
+| `isAvailable` | input | boolean | Must agree with the supplied deterministic reason. |
+| `reasonCode` | input | one of six deterministic codes | Reject unknown codes. Reversed valid clock strings can still carry invalid_time. |
+| `explanation` | output | nonblank string, at most 280 characters and two sentences | Validate status, reason and factual details before displaying it. Invalid output uses deterministic fallback text. |
 
 ### 3.3 Acceptance criteria and failure behaviour
 
-F1–F5 (README §3.4), then what the student sees in each failure:
-
 <!-- Write below this line -->
+
+- F1 Existing availability and overlap rules remain unchanged.
+- F2 The explanation agrees with the deterministic result and adds no booking details.
+- F3 Empty, malformed or overly long input is rejected before the adapter runs.
+- F4 An unavailable adapter, timeout, or error uses a safe fallback.
+- F5 The screen separates generated explanation from the confirmed status.
 
 | Failure | What the student sees |
 | --- | --- |
-| Invalid input (empty, malformed, too long) | |
-| The model times out | |
-| The model fails (error, no key) | |
-| The model's answer contradicts the decision, or invents a detail | |
+| Invalid input (empty, malformed, too long) | Generic text that the explanation cannot be generated. The decision stays visible. |
+| The model times out | A local fallback with the determined reason. |
+| The model fails (error, no key) | The local fallback and the unchanged booking decision. |
+| The model's answer contradicts the decision, or invents a detail | The output is discarded and replaced by the local fallback. |
 
 ### 3.4 The flow
 
-A written flow with arrows (`->`), or a diagram in a code block. Name your checker function and the
-adapter, and say which one decides availability.
-
 ```text
-(paste here)
+Room and time inputs -> canBook and availabilityReason (authoritative) -> Available / Unavailable.
+Explain availability -> explainAvailability -> validate input -> mockAdapter with timeout
+  -> validate output -> labeled generated explanation or local fallback.
+The adapter only explains. Nothing writes to the bookings.
 ```
-
----
 
 ## 4. Task 3 — build it with an AI assistant
 
