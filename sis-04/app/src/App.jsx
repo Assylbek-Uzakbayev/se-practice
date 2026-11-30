@@ -1,53 +1,59 @@
-import { useMemo, useState } from 'react';
-import { ROOMS, describeRoom, formatBookings } from './rooms';
-import { canBook } from './booking';
+import { useState } from 'react';
+import { EQUIPMENT, ROOMS, describeRoom, formatBookings } from './rooms';
+import { checkRoom } from './booking';
+import { filterRooms } from './filter';
+import RoomCatalog from './RoomCatalog';
+import RoomFilters from './RoomFilters';
 import { checkAvailability } from './checker';
 import { hhmmToMinutes, minutesToHHMM } from './timeUtils';
 
-const DEFAULT_CURRENT = 9 * 60 + 15; // 09:15 — fictional "now"
+const DEMO_NOW = 9 * 60 + 15;
+
+function applyFilters({ attendees, equipment }) {
+  return filterRooms(ROOMS, { attendees: Number(attendees), equipment });
+}
 
 export default function App() {
-  const [currentStr, setCurrentStr] = useState(minutesToHHMM(DEFAULT_CURRENT));
+  const [filters, setFilters] = useState({ attendees: '', equipment: [] });
   const [roomId, setRoomId] = useState('');
   const [startStr, setStartStr] = useState('');
   const [endStr, setEndStr] = useState('');
   const [result, setResult] = useState(null);
-  const [errors, setErrors] = useState([]);
 
-  const currentMinutes = useMemo(() => {
-    const m = hhmmToMinutes(currentStr);
-    return m == null ? DEFAULT_CURRENT : m;
-  }, [currentStr]);
+  const matchingRooms = applyFilters(filters);
+  const selectedRoom = matchingRooms.find((room) => room.id === roomId) ?? null;
 
-  const selectedRoom = ROOMS.find((r) => r.id === roomId) || null;
+  function updateBookingField(setValue, value) {
+    setValue(value);
+    setResult(null);
+  }
 
-  function handleCheck(e) {
-    e.preventDefault();
+  function updateFilters(nextFilters) {
+    setFilters(nextFilters);
+    if (!applyFilters(nextFilters).some((room) => room.id === roomId)) setRoomId('');
+    setResult(null);
+  }
+
+  function handleCheck(event) {
+    event.preventDefault();
     const start = hhmmToMinutes(startStr);
     const end = hhmmToMinutes(endStr);
-    const available = selectedRoom !== null && canBook({
-      start: start ?? NaN,
-      end: end ?? NaN,
-      now: currentMinutes,
-      blocked: selectedRoom.blocked,
-      bookings: selectedRoom.bookings,
-    });
+    const available = checkRoom(matchingRooms, roomId, { start: start ?? NaN, end: end ?? NaN, now: DEMO_NOW });
     const reasons = available ? [] : checkAvailability({
       room: selectedRoom,
       start,
       end,
-      currentMinutes,
+      currentMinutes: DEMO_NOW,
     }).reasons;
-    setErrors(reasons);
-    setResult({ available });
+    setResult({ available, reasons });
   }
 
   function handleReset() {
+    setFilters({ attendees: '', equipment: [] });
     setRoomId('');
     setStartStr('');
     setEndStr('');
     setResult(null);
-    setErrors([]);
   }
 
   return (
@@ -55,16 +61,17 @@ export default function App() {
       <header className="page-header">
         <h1 className="page-title">Smart Campus Room Availability Checker</h1>
         <p className="page-subtitle">
-          Pick a room and a time range to see whether it&apos;s available. Uses fictional sample
-          data for today. Checks never modify existing bookings.
+          Find a room by capacity and equipment, then check a time against its fictional schedule.
         </p>
       </header>
+
+      <RoomFilters {...filters} options={EQUIPMENT} onChange={updateFilters} />
 
       <section className="card" aria-label="Room availability check">
         <h2 className="section-title">Check a room</h2>
 
         <div className="current-time">
-          Current time: <strong>{currentStr}</strong>
+          Current time: <strong>{minutesToHHMM(DEMO_NOW)}</strong>
           <span className="field-hint"> (used to enforce &quot;start must be after now&quot;)</span>
         </div>
 
@@ -74,14 +81,11 @@ export default function App() {
             <select
               id="room"
               value={roomId}
-              onChange={(e) => {
-                setRoomId(e.target.value);
-                setResult(null);
-                setErrors([]);
-              }}
+              disabled={!matchingRooms.length}
+              onChange={(event) => updateBookingField(setRoomId, event.target.value)}
             >
-              <option value="">Select a room…</option>
-              {ROOMS.map((r) => (
+              <option value="">{matchingRooms.length ? 'Select a room…' : 'No matching rooms'}</option>
+              {matchingRooms.map((r) => (
                 <option key={r.id} value={r.id}>
                   {describeRoom(r)}
                 </option>
@@ -98,11 +102,7 @@ export default function App() {
               id="start"
               type="time"
               value={startStr}
-              onChange={(e) => {
-                setStartStr(e.target.value);
-                setResult(null);
-                setErrors([]);
-              }}
+              onChange={(event) => updateBookingField(setStartStr, event.target.value)}
             />
             <span className="field-hint">Must be after the current time.</span>
           </div>
@@ -113,17 +113,13 @@ export default function App() {
               id="end"
               type="time"
               value={endStr}
-              onChange={(e) => {
-                setEndStr(e.target.value);
-                setResult(null);
-                setErrors([]);
-              }}
+              onChange={(event) => updateBookingField(setEndStr, event.target.value)}
             />
             <span className="field-hint">Max 120 minutes after start.</span>
           </div>
 
           <div className="actions full-row">
-            <button type="submit" className="btn btn-primary">
+            <button type="submit" className="btn btn-primary" disabled={!matchingRooms.length}>
               Check availability
             </button>
             <button type="button" className="btn btn-secondary" onClick={handleReset}>
@@ -132,9 +128,9 @@ export default function App() {
           </div>
         </form>
 
-        {errors.length > 0 && (
+        {result?.reasons.length > 0 && (
           <ul className="errors" aria-live="polite">
-            {errors.map((err, i) => (
+            {result.reasons.map((err, i) => (
               <li key={i}>{err}</li>
             ))}
           </ul>
@@ -165,28 +161,7 @@ export default function App() {
         )}
       </section>
 
-      <section className="card" aria-label="Rooms and current bookings">
-        <h2 className="section-title">Rooms &amp; current bookings</h2>
-        <ul className="room-list">
-          {ROOMS.map((r) => (
-            <li key={r.id} className={`room-item${r.blocked ? ' blocked' : ''}`}>
-              <div>
-                <div className="room-name">{r.name}</div>
-                <div className="room-meta">
-                  Seats {r.capacity} · {formatBookings(r)}
-                </div>
-              </div>
-              <span className={`room-badge ${r.blocked ? 'blocked' : 'open'}`}>
-                {r.blocked ? 'Blocked' : 'Open'}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <p className="note">
-          Touching endpoints are allowed: a booking ending at 12:00 does not conflict with one
-          starting at 12:00.
-        </p>
-      </section>
+      <RoomCatalog rooms={matchingRooms} />
     </main>
   );
 }
