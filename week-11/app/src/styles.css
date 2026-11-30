@@ -351,3 +351,24 @@ select:focus {
     width: 100%;
   }
 }
+
+.explain-panel {
+  border-top: 1px solid #e2e8f0;
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+
+.explain-panel .actions {
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.explain-panel input {
+  margin-right: 0.35rem;
+}
+
+.explain-panel button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}

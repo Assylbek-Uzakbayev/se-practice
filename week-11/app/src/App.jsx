@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { ROOMS, describeRoom, formatBookings } from './data';
-import { canBook } from './booking';
+import { availabilityReason, canBook } from './booking';
+import ExplanationPanel from './ExplanationPanel';
 import { checkAvailability } from './checker';
 import { hhmmToMinutes, minutesToHHMM } from './timeUtils';
 
@@ -13,6 +14,7 @@ export default function App() {
   const [endStr, setEndStr] = useState('');
   const [result, setResult] = useState(null);
   const [errors, setErrors] = useState([]);
+  const checkId = useRef(0);
 
   const currentMinutes = useMemo(() => {
     const m = hhmmToMinutes(currentStr);
@@ -25,13 +27,14 @@ export default function App() {
     e.preventDefault();
     const start = hhmmToMinutes(startStr);
     const end = hhmmToMinutes(endStr);
-    const available = selectedRoom !== null && canBook({
+    const request = selectedRoom && {
       start: start ?? NaN,
       end: end ?? NaN,
       now: currentMinutes,
       blocked: selectedRoom.blocked,
       bookings: selectedRoom.bookings,
-    });
+    };
+    const available = request !== null && canBook(request);
     const reasons = available ? [] : checkAvailability({
       room: selectedRoom,
       start,
@@ -39,7 +42,17 @@ export default function App() {
       currentMinutes,
     }).reasons;
     setErrors(reasons);
-    setResult({ available });
+    setResult({
+      available,
+      id: ++checkId.current,
+      explanationInput: request && startStr && endStr ? {
+        roomLabel: selectedRoom.name,
+        start: startStr,
+        end: endStr,
+        isAvailable: available,
+        reasonCode: availabilityReason(request),
+      } : null,
+    });
   }
 
   function handleReset() {
@@ -163,6 +176,7 @@ export default function App() {
             </div>
           </div>
         )}
+        {result?.explanationInput && <ExplanationPanel key={result.id} input={result.explanationInput} />}
       </section>
 
       <section className="card" aria-label="Rooms and current bookings">
