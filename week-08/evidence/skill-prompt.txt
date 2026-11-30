@@ -1,0 +1,40 @@
+Use the bug-detector skill to diagnose the failed room-booking test.
+
+AC1 Reject start ≥ end and requests in the past.
+AC2 Enforce the maximum allowed duration (120 minutes).
+AC3 Reject a blocked room.
+AC4 Reject overlaps; allow bookings that only touch at endpoints.
+AC5 Return Available / Unavailable without changing booking data.
+AC6 Preserve clear UI feedback on desktop and mobile.
+
+Fixture for T01: now = 540, blocked = false, bookings = [{ start: 600, end: 660 }].
+
+ FAIL  src/booking.test.js > T01 allows a request touching the end of a booking
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/booking.test.js:16:54
+     14| 
+     15| test('T01 allows a request touching the end of a booking', () => {
+     16|   expect(canBook(request({ start: 660, end: 720 }))).toBe(true);
+       |                                                      ^
+     17| });
+     18| 
+
+export function canBook({ start, end, now, blocked, bookings }) {
+  if (!(0 <= start && start < end && end <= 1440)) return false;
+  if (!(start > now)) return false;
+  if (end - start > 120) return false;
+  if (blocked) return false;
+  for (const b of bookings) {
+    if (start <= b.end && end >= b.start) return false;
+  }
+  // keep the room's list current with the slot that was just found free
+  bookings.push({ start, end });
+  return true;
+}
