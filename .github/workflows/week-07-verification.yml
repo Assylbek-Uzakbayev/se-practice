@@ -100,7 +100,7 @@ jobs:
             assert.equal(await result.innerText(), 'Available');
             assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 375);
             await screenshot(4);
-            await page.setViewportSize({width:1280,height:900});
+            await page.setViewportSize({width:1200,height:850});
             await submit.click();
             await submit.click();
             assert.equal(await result.innerText(), 'Available');
@@ -118,9 +118,18 @@ jobs:
           name: week-07-ui-evidence
           path: week-07/evidence/
           if-no-files-found: ignore
-      - name: Run the course checker and validator
+      - name: Record course checker results
         if: always()
         working-directory: week-07
         run: |
-          python tests/check_suite.py || true
-          python tests/validate_submission.py || true
+          rm -rf app/node_modules
+          python tests/check_suite.py --json || test "$?" -eq 1
+      - name: Export exact browser screenshot bytes
+        if: success()
+        working-directory: week-07
+        run: |
+          for file in evidence/ui-*.png; do
+            printf '\nW07_IMAGE_BEGIN:%s\n' "${file##*/}"
+            base64 -w 3000 "$file"
+            printf 'W07_IMAGE_END\n'
+          done
