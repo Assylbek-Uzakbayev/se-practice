@@ -70,3 +70,21 @@ test('E9 F4: a throwing adapter uses the fallback', async () => {
   const fail = () => { throw new Error('simulated failure'); };
   expect(await explainAvailability(input, fail)).toEqual({ ...mockAdapter(input), isFallback: true });
 });
+
+test('V1 F2: an unverified detail with the correct status uses fallback', async () => {
+  const input = booking();
+  const invented = () => ({ explanation: 'This room is available because the dean cleared it.' });
+  expect(await explainAvailability(input, invented)).toEqual({ ...mockAdapter(input), isFallback: true });
+});
+
+test('V2 F4: completed adapters leave no scheduled deadline', async () => {
+  vi.useFakeTimers();
+  try {
+    await explainAvailability(booking());
+    expect(vi.getTimerCount()).toBe(0);
+    await explainAvailability(booking(), () => { throw new Error('simulated failure'); });
+    expect(vi.getTimerCount()).toBe(0);
+  } finally {
+    vi.useRealTimers();
+  }
+});
