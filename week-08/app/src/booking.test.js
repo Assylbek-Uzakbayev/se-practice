@@ -82,3 +82,20 @@ test('AC5 an available request does not change existing bookings', () => {
   expect(canBook(input)).toBe(true);
   expect(input.bookings).toEqual(before);
 });
+
+test('BUG-A allows a slot touching bookings on both sides', () => {
+  const input = request({
+    start: 660,
+    end: 720,
+    bookings: [{ start: 600, end: 660 }, { start: 720, end: 780 }],
+  });
+  expect(canBook(input)).toBe(true);
+});
+
+test('BUG-B checking a free non-touching slot leaves bookings unchanged', () => {
+  const input = request({ start: 720, end: 780 });
+  const bookings = input.bookings;
+  const before = structuredClone(bookings);
+  expect(canBook(input)).toBe(true);
+  expect(bookings).toEqual(before);
+});
