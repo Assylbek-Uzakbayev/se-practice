@@ -1,0 +1,59 @@
+schema: 1
+week: "11"
+
+student:
+  name: "Uzakbayev Assylbek"
+  student_id: "24B032082"
+  github: "Assylbek-Uzakbayev"
+
+assistant:
+  tool: "ChatGPT (Codex)"
+  model: "not displayed"
+  environment: "chat"
+
+reviewer:
+  tool: "ChatGPT (Codex)"
+  model: "not displayed"
+  same_model_as_builder: "yes"
+
+project:
+  starting_point: "week-10"
+  baseline_commit: "0a0e349"
+  language: "js"
+  vitest: "3.2.4"
+
+feature:
+  adapter: "mock"
+  timeout_ms: 500
+  prompt_chosen: "B"
+
+counts:
+  tests_baseline: 20
+  tests_final: 31
+  cases_run: 9
+  findings_verified: 3
+  findings_confirmed: 2
+
+decision:
+  fixed: [V1, V2]
+  demo_ready: "yes"
+
+checker:
+  pass: 27
+  fail: 0
+  error: 0
+  commit: "8fcd9bf"
+  known_fails: []
+
+honesty:
+  changes_reviewed_by_me: "no"
+  no_key_in_browser: "yes"
+  review_was_read_only: "yes"
+  outputs_unedited: "yes"
+  ai_usage_disclosed: "yes"
+
+review_findings:
+  - "V1: matching the status alone admitted an invented approval until the output was restricted."
+  - "V2: both fast success and adapter failure must clear the fallback deadline."
+  - "V3: explanation text is interpolated as React text, without a raw HTML sink."
+  - "E8: an unresolved adapter yields deterministic fallback when the deadline expires."
