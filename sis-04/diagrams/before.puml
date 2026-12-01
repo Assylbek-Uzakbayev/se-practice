@@ -1,0 +1,18 @@
+@startuml
+title Smart Campus - Week 08 checkpoint
+component "main.jsx" as Main
+component "App.jsx" as App
+component "styles.css" as Styles
+component "data.js" as Data
+component "booking.js" as Booking
+component "checker.js" as Checker
+component "timeUtils.js" as Time
+Main --> App
+Main --> Styles
+App --> Data
+App --> Booking
+App --> Checker
+App --> Time
+Data --> Time
+Checker --> Time
+@enduml

@@ -1,0 +1,44 @@
+schema: 1
+assignment: "sis-04"
+
+student:
+  name: "Uzakbayev Assylbek"
+  student_id: "24B032082"
+  group: "MON 16-00"
+  github: "Assylbek-Uzakbayev"
+
+assistant:
+  tool: "ChatGPT (Codex)"
+  model: "not displayed"
+
+project:
+  start_from: "week-08"
+  baseline_commit: "7ac8d1e"
+  language: "js"
+  vitest: "3.2.4"
+
+counts:
+  rooms: 4
+  tests_original: 19
+  tests_final: 32
+  risks: 4
+  exchanges: 3
+
+checker:
+  pass: 33
+  fail: 0
+  error: 0
+  commit: "db6971f"
+  known_fails: []
+
+honesty:
+  baseline_unchanged: "yes"
+  runs_unedited: "yes"
+  no_invented_metrics: "yes"
+  ai_usage_disclosed: "yes"
+
+review_findings:
+  - "F2: the room must contain both projector and whiteboard when both are selected."
+  - "F5: the same interval changes status across rooms with different schedules."
+  - "AC5: the full catalog is unchanged after both available and unavailable queries."
+  - "B5: the eight-seat fixture remains at exactly eight attendees."
