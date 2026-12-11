@@ -18,9 +18,9 @@ project:
 workflow:
   issues: [12, 13]
   pull_request: 14
-  # Populate from the actual reciprocal review.
-  reviewer:
-  reviewed_pr:
+  # GitHub reviews documented with AI assistance. Human gate remains open.
+  reviewer: ullii04
+  reviewed_pr: https://github.com/ullii04/se-practice/pull/22
   decision: no-merge
 
 counts:
@@ -29,11 +29,11 @@ counts:
   findings_confirmed: 3
 
 checker:
-  pass: 14
-  fail: 7
+  pass: 16
+  fail: 5
   error: 0
-  commit: "061c3d8"
-  known_fails: [A1, E3, L1, L4, L7, L8, L13]
+  commit: "54ccb57"
+  known_fails: [A1, L4, L7, L8, L13]
 
 review_findings:
   - "C3: the old feedback gave the limit but omitted the attempted 121 minutes and next action."
