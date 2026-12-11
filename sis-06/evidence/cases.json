@@ -1,0 +1,10 @@
+[
+  {"id":"T1","category":"normal","query":"quantity=3&finish=matte","expected":{"status":200,"code":"quoted","message":"Total: 750 KZT.","total":750}},
+  {"id":"T2","category":"normal","query":"quantity=7&finish=gloss","expected":{"status":200,"code":"quoted","message":"Total: 2800 KZT.","total":2800}},
+  {"id":"T3","category":"boundary","query":"quantity=1&finish=matte","expected":{"status":200,"code":"quoted","message":"Total: 250 KZT.","total":250}},
+  {"id":"T4","category":"boundary","query":"quantity=50&finish=matte","expected":{"status":200,"code":"quoted","message":"Total: 12500 KZT.","total":12500}},
+  {"id":"T5","category":"invalid","query":"quantity=2.5&finish=matte","expected":{"status":400,"code":"invalid_input","message":"Choose a whole quantity from 1 to 50 and a listed finish.","total":null}},
+  {"id":"T6","category":"invalid","query":"quantity=0&finish=matte","expected":{"status":400,"code":"invalid_input","message":"Choose a whole quantity from 1 to 50 and a listed finish.","total":null}},
+  {"id":"T7","category":"repeated","query":"quantity=7&finish=gloss","repeat":2,"expected":{"status":200,"code":"quoted","message":"Total: 2800 KZT.","total":2800}},
+  {"id":"T8","category":"error","query":"quantity=7&finish=foil","expected":{"status":503,"code":"rate_unavailable","message":"The foil rate is unavailable. Choose another finish or try later.","total":null}}
+]
