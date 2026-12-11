@@ -1,67 +1,53 @@
-# tsis-01/submission.yml — your declaration for the TSIS (the brief's 04_Demo.txt, as facts).
-#
-# Facts only. Every explanation goes in report.md; nothing here repeats prose.
-# NO CREDENTIALS of any kind: no passwords, no test accounts. A login is shown at the defence.
-# Fill every value. Check it before you push:
-#
-#     python tests/validate_submission.py
-#
-# The validator checks shape, never quality. A green run is the floor, not the grade.
-# If you cannot run Python, fill the file by hand against the comments — a malformed
-# file costs you nothing if the content is there.
-
 schema: 1
-assignment: "tsis-01"           # do not edit
+assignment: "tsis-01"
 
 student:
-  name:                         # as in the university register
-  student_id:                   # e.g. 00X000000  (here only: never on the website)
-  group:                        # your group code, as in the timetable
-  github:                       # username only, not a URL
+  name: Узакбаев Асылбек
+  # The TSIS handout prohibits public disclosure of student IDs.
+  student_id:
+  group: MON 16-00
+  github: Assylbek-Uzakbayev
 
 assistant:
-  tool:                         # the vibe-coding platform or assistant, e.g. Bolt.new, Lovable, Cursor
-  model:                        # exactly as in report.md section 1, or: not displayed
+  tool: ChatGPT (Codex)
+  model: not displayed
 
-site:                           # exactly as in report.md section 9.1
-  url:                          # https://your-name.infinityfreeapp.com  - HTTPS, no student ID
-  final_commit:                 # the commit the release was built from
-  release_tag:                  # e.g. tsis-01-release
-  launch_date:                  # YYYY-MM-DD
-  languages: []                 # the language codes of the site, e.g. [kk, ru, en]
-  authentication:               # none | implemented
+site:
+  # InfinityFree account and live verification pending. This hash is the tested source.
+  url:
+  final_commit: "b4090ea"
+  release_tag:
+  launch_date:
+  languages: [kk, ru, en]
+  authentication: none
 
-counts:                         # the checker prints these under --json "measured"
-  functional_requirements:      # FR rows in report.md 2.2
-  nonfunctional_requirements:   # NFR rows in report.md 2.2
-  user_stories:                 # US rows in report.md 2.3
-  acceptance_criteria:          # AC rows in report.md 2.3
-  tests:                        # executed tests in report.md 7.2
-  tests_passed:                 # of those, PASS
-  exchanges:                    # complete exchanges in ai-evidence.md
+counts:
+  functional_requirements: 8
+  nonfunctional_requirements: 7
+  user_stories: 6
+  acceptance_criteria: 6
+  tests: 14
+  tests_passed: 14
+  exchanges: 6
 
-checker:                        # from your LAST run of python tests/check_tsis.py
-  pass:
-  fail:
-  error:
-  commit:                       # the commit you ran it at: git rev-parse --short HEAD
-                                # (normally the commit just before you commit this file — that is fine)
-  known_fails: []               # every check still FAIL or ERROR, as in report.md 9.3, e.g. [E2]
+checker:
+  pass: 20
+  fail: 6
+  error: 0
+  commit: "34c90ef"
+  known_fails: [E1, L4, L10, L11, L14, L15]
 
 review_findings:
-  # Three or more. One line each, and each one names what it is about: a requirement (FR-01,
-  # NFR-01), a story (US-01), a criterion (AC-01), a test (T-01), or a file.
-  # Worthless:        "The agent found some accessibility problems"
-  # Worth everything: "NFR-03: site/index.html had 4 images without alt; axe flagged them, fixed in a1b2c3d - accepted"
-  -
-  -
-  -
+  - "T-11: the layout's nested aside triggered an axe landmark warning; the revised div removed it."
+  - "T-02 and T-03: language switching retains the Projects anchor."
+  - "T-14: unknown section IDs show localized feedback and are never echoed."
 
 honesty:
-  free_plans_only:              # yes | no   no subscription, host or domain was bought
-  content_truthful:             # yes | no   every fact about me on the site is true
-  no_private_data_published:    # yes | no   no student ID, address, phone, grades or documents
-  permissions_obtained:         # yes | no   for anything about another person (yes if there is none)
-  translations_reviewed:        # yes | no   I reviewed every language myself
-  runs_unedited:                # yes | no   every prompt, response and result is pasted as it was
-  ai_usage_disclosed:           # yes | no   AI_USAGE.md and ai-evidence.md are complete
+  free_plans_only: yes
+  content_truthful: yes
+  no_private_data_published: yes
+  permissions_obtained: yes
+  translations_reviewed: no
+  # Raw browser logs are preserved; AI stage records include assistant evaluations.
+  runs_unedited: no
+  ai_usage_disclosed: yes
