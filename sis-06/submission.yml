@@ -1,68 +1,53 @@
-# sis-06/submission.yml — your declaration for this SIS.
-#
-# Facts only. Every explanation goes in report.md; nothing here repeats prose.
-# Fill every value. Check it before you push:
-#
-#     python tests/validate_submission.py
-#
-# The validator checks shape, never quality. A green run is the floor, not the grade.
-# If you cannot run Python, fill the file by hand against the comments — a malformed
-# file costs you nothing if the content is there.
-
 schema: 1
-assignment: "sis-06"            # do not edit
+assignment: "sis-06"
 
 student:
-  name:                         # as in the university register
-  student_id:                   # e.g. 00X000000
-  group:                        # your group code, as in the timetable
-  github:                       # username only, not a URL
+  name: Узакбаев Асылбек
+  student_id: "24B032082"
+  group: MON 16-00
+  github: Assylbek-Uzakbayev
 
 assistant:
-  tool:                         # the assistant you worked with, e.g. ChatGPT (web), Claude Code, Bolt.new
-  model:                        # exactly as in report.md section 1, or: not displayed
+  tool: ChatGPT (Codex)
+  model: not displayed
 
-app:                            # exactly as in report.md section 1
-  name:                         # the application's name
-  language:                     # the code-based version's main language, e.g. javascript, python
-  lowcode_platform:             # e.g. Google Sheets, Glide, AppSheet, Airtable
-  starting_version:             # new | the commit hash of the unchanged starting version
+app:
+  name: Print Quote
+  language: javascript
+  lowcode_platform: Node-RED
+  starting_version: new
 
-counts:                         # the checker prints these under --json "measured"
-  test_cases:                   # rows in report.md section 5
-  code_pass:                    # of those, Code verdict PASS
-  lowcode_pass:                 # of those, Low-code verdict PASS
-  findings:                     # complete rows in report.md 6.2
-  findings_confirmed:           # of those, how many are confirmed
-  fixes:                        # fixes with a diff in 6.3 and 6.4 (0, 1 or 2)
-  exchanges:                    # complete exchanges in report.md section 11
+counts:
+  test_cases: 8
+  code_pass: 8
+  lowcode_pass: 8
+  findings: 5
+  findings_confirmed: 4
+  fixes: 2
+  exchanges: 2
 
 decision:
-  selected:                     # code-based | low-code   from report.md 8.3
-  release:                      # ready | ready-with-conditions | not-ready   from report.md 9.2
+  selected: code-based
+  release: ready-with-conditions
 
-checker:                        # from your LAST run of python tests/check_sis.py
-  pass:
-  fail:
-  error:
-  commit:                       # the commit you ran it at: git rev-parse --short HEAD
-                                # (normally the commit just before you commit this file — that is fine)
-  known_fails: []               # every check still FAIL or ERROR, as in report.md 11.3, e.g. [E2]
+checker:
+  pass: 21
+  fail: 1
+  error: 0
+  commit: "881b947"
+  known_fails: [L16]
 
 review_findings:
-  # Three or more. One line each, and each one names what it is about: a test case (T1...),
-  # an acceptance criterion (AC1-AC6), a finding (finding 1...), or a file.
-  # Worthless:        "The AI found some issues that were not real"
-  # Worth everything: "finding 1: code/validate.js accepted seats=2.5; T5 failed before the fix - confirmed"
-  -
-  -
-  -
+  - "finding 1: code/validate.mjs initially accepted 03 while Node-RED rejected it; the canonical quantity check fixed the mismatch."
+  - "finding 2: code/output.mjs now applies no-store and nosniff for HTML and JSON; the runtime checks observed both."
+  - "T8: a missing foil tariff returns a controlled 503 with total null; the suspected invalid multiplication did not occur."
 
 honesty:
-  tests_written_first:          # yes | no   section 5 was written before either version was built
-  review_was_read_only:         # yes | no   the Task 5 review modified nothing
-  simulated_never_passed:       # yes | no   no simulated or mocked result is counted as PASS
-  only_own_systems_tested:      # yes | no   every scan and runtime check targeted my own app only
-  runs_unedited:                # yes | no   every output in report.md is pasted from a real run
-  no_secrets_or_personal_data:  # yes | no   nothing real in sis-06/
-  ai_usage_disclosed:           # yes | no   AI_USAGE.md and section 11 are complete
+  tests_written_first: yes
+  review_was_read_only: yes
+  simulated_never_passed: yes
+  only_own_systems_tested: yes
+  runs_unedited: yes
+  # Application data is fictional. The named academic submission includes the student's authorized identity.
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes
