@@ -1,0 +1,305 @@
+[
+  {
+    "id": "print_quote",
+    "type": "tab",
+    "label": "Print Quote",
+    "disabled": false,
+    "info": "Fictional rate table; local prototype."
+  },
+  {
+    "id": "home_in",
+    "type": "http in",
+    "z": "print_quote",
+    "name": "GET browser form",
+    "x": 125,
+    "y": 80,
+    "wires": [
+      [
+        "html"
+      ]
+    ],
+    "url": "/",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "quote_in",
+    "type": "http in",
+    "z": "print_quote",
+    "name": "GET quote",
+    "x": 125,
+    "y": 220,
+    "wires": [
+      [
+        "valid"
+      ]
+    ],
+    "url": "/quote",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "valid",
+    "type": "switch",
+    "z": "print_quote",
+    "name": "Quantity & finish valid?",
+    "x": 320,
+    "y": 220,
+    "wires": [
+      [
+        "foil"
+      ],
+      [
+        "invalid"
+      ]
+    ],
+    "property": "",
+    "propertyType": "msg",
+    "checkall": "false",
+    "repair": false,
+    "outputs": 2,
+    "rules": [
+      {
+        "t": "jsonata_exp",
+        "v": "($q := req.query.quantity; $f := req.query.finish; $type($q) = \"string\" and $type($f) = \"string\" ? ($exists($match($q, /^([1-9]|[1-4][0-9]|50)$/)) and $f in [\"matte\",\"gloss\",\"foil\"]) : false)",
+        "vt": "jsonata"
+      },
+      {
+        "t": "else"
+      }
+    ]
+  },
+  {
+    "id": "foil",
+    "type": "switch",
+    "z": "print_quote",
+    "name": "Rate unavailable?",
+    "x": 510,
+    "y": 200,
+    "wires": [
+      [
+        "unavailable"
+      ],
+      [
+        "calculate"
+      ]
+    ],
+    "property": "",
+    "propertyType": "msg",
+    "checkall": "false",
+    "repair": false,
+    "outputs": 2,
+    "rules": [
+      {
+        "t": "jsonata_exp",
+        "v": "req.query.finish = \"foil\"",
+        "vt": "jsonata"
+      },
+      {
+        "t": "else"
+      }
+    ]
+  },
+  {
+    "id": "invalid",
+    "type": "change",
+    "z": "print_quote",
+    "name": "400 invalid input",
+    "x": 510,
+    "y": 320,
+    "wires": [
+      [
+        "response"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "result",
+        "pt": "msg",
+        "to": "{\"status\": 400, \"code\": \"invalid_input\", \"message\": \"Choose a whole quantity from 1 to 50 and a listed finish.\", \"total\": null}",
+        "tot": "json"
+      }
+    ]
+  },
+  {
+    "id": "unavailable",
+    "type": "change",
+    "z": "print_quote",
+    "name": "503 unavailable rate",
+    "x": 730,
+    "y": 235,
+    "wires": [
+      [
+        "response"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "result",
+        "pt": "msg",
+        "to": "{\"status\": 503, \"code\": \"rate_unavailable\", \"message\": \"The foil rate is unavailable. Choose another finish or try later.\", \"total\": null}",
+        "tot": "json"
+      }
+    ]
+  },
+  {
+    "id": "calculate",
+    "type": "change",
+    "z": "print_quote",
+    "name": "200 compute total",
+    "x": 730,
+    "y": 175,
+    "wires": [
+      [
+        "response"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "result",
+        "pt": "msg",
+        "to": "($price := req.query.finish = \"matte\" ? 250 : 400; $total := $number(req.query.quantity) * $price; {\"status\":200,\"code\":\"quoted\",\"message\":\"Total: \" & $string($total) & \" KZT.\",\"total\":$total})",
+        "tot": "jsonata"
+      }
+    ]
+  },
+  {
+    "id": "response",
+    "type": "change",
+    "z": "print_quote",
+    "name": "Set HTTP status",
+    "x": 915,
+    "y": 300,
+    "wires": [
+      [
+        "format"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "statusCode",
+        "pt": "msg",
+        "to": "result.status",
+        "tot": "msg"
+      }
+    ]
+  },
+  {
+    "id": "format",
+    "type": "switch",
+    "z": "print_quote",
+    "name": "Browser requests HTML?",
+    "x": 1120,
+    "y": 300,
+    "wires": [
+      [
+        "html"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "property": "",
+    "propertyType": "msg",
+    "checkall": "false",
+    "repair": false,
+    "outputs": 2,
+    "rules": [
+      {
+        "t": "jsonata_exp",
+        "v": "$contains($string(req.headers.accept), \"text/html\") = true",
+        "vt": "jsonata"
+      },
+      {
+        "t": "else"
+      }
+    ]
+  },
+  {
+    "id": "html",
+    "type": "template",
+    "z": "print_quote",
+    "name": "Form and escaped result",
+    "x": 1310,
+    "y": 95,
+    "wires": [
+      [
+        "html_headers"
+      ]
+    ],
+    "field": "payload",
+    "fieldType": "msg",
+    "format": "html",
+    "syntax": "mustache",
+    "template": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Print Quote</title>\n<style>\n:root{font:17px system-ui,sans-serif;color:#172421;background:#eef4f0}\nbody{margin:0;min-height:100vh;display:grid;place-items:center}\nmain{width:min(34rem,calc(100% - 3rem));box-sizing:border-box;padding:clamp(1.25rem,5vw,3rem);background:#fff;border:1px solid #c7d8cc;border-radius:1.2rem}\nh1{margin:0;font-size:2.4rem;letter-spacing:-.06em}\np{line-height:1.5;color:#344d45}\nform{display:grid;gap:1rem;margin-top:1.75rem}\nlabel{display:grid;gap:.4rem;font-weight:600}\ninput,select,button{padding:.65rem .75rem;border-radius:.5rem;border:1px solid #607b70;font:inherit}\nbutton{background:#174638;color:#fff;border-color:#174638;font-weight:650}\noutput{display:block;background:#e8f4eb;border-radius:.5rem;padding:.85rem;margin-top:1.25rem;font-weight:700}\n</style>\n</head>\n<body>\n<main>\n<h1>Print Quote</h1>\n<p>Estimate a sticker order. Matte costs 250 KZT each. Gloss costs 400 KZT each.</p>\n<form action=\"/quote\" method=\"get\">\n<label>Quantity (1–50)<input name=\"quantity\" type=\"number\" min=\"1\" max=\"50\" step=\"1\" required></label>\n<label>Finish<select name=\"finish\"><option value=\"matte\">Matte</option><option value=\"gloss\">Gloss</option><option value=\"foil\">Foil</option></select></label>\n<button type=\"submit\">Get quote</button>\n</form>\n{{#result}}<output aria-live=\"polite\">{{message}}</output>{{/result}}\n</main>\n</body>\n</html>\n",
+    "output": "str"
+  },
+  {
+    "id": "html_headers",
+    "type": "change",
+    "z": "print_quote",
+    "name": "HTML headers",
+    "x": 1530,
+    "y": 95,
+    "wires": [
+      [
+        "http_out"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "headers",
+        "pt": "msg",
+        "to": "{\"Cache-Control\": \"no-store\", \"X-Content-Type-Options\": \"nosniff\", \"Referrer-Policy\": \"no-referrer\", \"Content-Type\": \"text/html; charset=utf-8\"}",
+        "tot": "json"
+      }
+    ]
+  },
+  {
+    "id": "json",
+    "type": "change",
+    "z": "print_quote",
+    "name": "JSON response",
+    "x": 1530,
+    "y": 300,
+    "wires": [
+      [
+        "http_out"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "result",
+        "tot": "msg"
+      },
+      {
+        "t": "set",
+        "p": "headers",
+        "pt": "msg",
+        "to": "{\"Cache-Control\": \"no-store\", \"X-Content-Type-Options\": \"nosniff\", \"Referrer-Policy\": \"no-referrer\", \"Content-Type\": \"application/json; charset=utf-8\"}",
+        "tot": "json"
+      }
+    ]
+  },
+  {
+    "id": "http_out",
+    "type": "http response",
+    "z": "print_quote",
+    "name": "Return response",
+    "x": 1740,
+    "y": 205,
+    "wires": [],
+    "statusCode": "",
+    "headers": {}
+  }
+]
