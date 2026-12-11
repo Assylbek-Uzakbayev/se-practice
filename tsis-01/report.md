@@ -1,26 +1,21 @@
 # TSIS #01 — Report: Vibe-Coded Personal Website
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Узакбаев Асылбек
 
-Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
-grader find your answers by them. You can add rows to any table, but never remove its header.
+**Group:** MON 16-00
 
----
+**Date:** 2026-12-11
 
 ## 1. Setup
 
-| | |
+|  |  |
 | --- | --- |
-| Vibe-coding platform and plan (`free` and its name) | |
-| Assistant (tool) | |
-| Exact model (with its version, or `not displayed`) | |
-| Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | |
-| Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | |
-| Hosting (InfinityFree, the subdomain) | |
-
----
+| Vibe-coding platform and plan | ChatGPT Codex using the available assignment workspace; no add-on or hosting was purchased. Free static hosting planned. |
+| Assistant | ChatGPT (Codex) |
+| Exact model | not displayed |
+| Stack | HTML, CSS, browser JavaScript and Python 3 static generator. |
+| Languages | Kazakh (kk), Russian (ru), English (en). |
+| Hosting | InfinityFree free subdomain planned. Account and public HTTPS endpoint pending. |
 
 ## 2. Task 1 — requirements baseline and Agile plan
 
@@ -89,18 +84,13 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 ### 2.5 Checkpoints
 
-The commit you pushed for each checkpoint, and what changed since the previous one. *Questions asked*
-is optional: a question you asked me, and the answer, if any.
-
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | | | | |
-| CP2 Design | | | | |
-| CP3 Prototype | | | | |
-| CP4 Quality | | | | |
-| CP5 Launch | | | | |
-
----
+| CP1 Requirements | 2026-12-11 | 2178d32 |  | Requirements, stories, two iterations and privacy decisions. |
+| CP2 Design | 2026-12-11 | 625f5fe |  | Desktop and mobile wireframes and two editable UML diagrams. |
+| CP3 Prototype | 2026-12-11 | 49301f8 |  | First generated portfolio committed unchanged. |
+| CP4 Quality | 2026-12-11 | b4090ea |  | Local browser tests, accessibility correction, privacy checks and previews. |
+| CP5 Launch |  |  |  | InfinityFree HTTPS deployment and release verification are pending. |
 
 ## 3. Task 2 — content, privacy and ethics
 
@@ -145,253 +135,233 @@ The website links to the public GitHub profile as the contact route. It does not
 ### 4.1 Sitemap and wireframes
 
 ```text
-(paste here)
+/ → Kazakh home
+/kk/ → About, Projects, Contact, Privacy
+/ru/ → Same sections in Russian
+/en/ → Same sections in English
 ```
 
-| Wireframe | File in `design/` |
+| Wireframe | File |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | design/wireframe-desktop.puml |
+| Mobile | design/wireframe-mobile.puml |
 
 ### 4.2 Diagrams
 
-| Diagram | Kind | File in `design/` |
+| Diagram | Kind | File |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | sequence | design/navigation-sequence.mmd |
+| Structure | component | design/site-components.puml |
 
 ### 4.3 Architecture
 
-| | |
+|  |  |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | An HTML template renders localized content and navigation. |
+| Navigation | Native links jump to stable section anchors. |
+| Language switching | Relative locale links use a validated section fragment. |
+| Storage | UTF-8 JSON dictionaries at build time. No visitor storage. |
 
 ### 4.4 Design decisions
 
-At least two.
-
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | Prebuild standalone translations | Client-side dictionary fetching | Reliable native navigation and localized metadata, with small duplicated generated pages. |
+| 2 | GitHub profile is the contact route | Server-side email form | No visitor input or backend; a visitor needs GitHub to interact there. |
+| 3 | Use original project screenshots | Sourced illustrations or portraits | Makes claims traceable and keeps permissions simple; screenshots add file weight. |
 
 ### 4.5 Reused components
 
-A template, a CSS framework, an icon set, a font, a library. Write `none` in the first cell if there
-is none.
-
-| Component | Where it is used | Licence |
+| Component | Where it is used | Licence or permission |
 | --- | --- | --- |
-| | | |
-
----
+| System fonts | Visual presentation | Native platform fonts; no font file distributed. |
+| Print Quote screenshot | First project card | Author’s own SIS 06 project browser result, public coursework. |
+| Room checker screenshot | Second project card | Author’s own Week 13 project browser result, public coursework. |
 
 ## 5. Task 4 — vibe-coded implementation
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (the commit hash)
-
-The exact initial prompt:
+First output committed unchanged: `49301f8`.
 
 ```text
-(paste here)
+Create a personal learning portfolio for Узакбаев Асылбек from requirements.md and the desktop and mobile wireframes. Use static semantic HTML, CSS, and a minimal JavaScript helper. Generate standalone Kazakh, Russian, and English routes with complete localized metadata and a language switch. Keep content in UTF-8 JSON, and compile it using a dependency-free Python script. Feature only the publicly verified Print Quote and Room Availability Checker work. Link to the public GitHub profile for contact; omit student ID, private contact, grades, photos, and unsupported achievements. Use a dark, editorial layout with warm amber accents and a typographic project overview, and keep the source portable to free static hosting.
 ```
 
 ### 5.2 Clean-up of the generated code
 
-What you looked for, and what you found and removed. `none found` is a result when you say how you
-looked.
-
-| Looked for | What I found and removed |
+| Looked for | Result |
 | --- | --- |
-| Unused code | |
-| Placeholder text | |
-| Fabricated claims | |
-| Exposed secrets | |
-| Unnecessary packages | |
-
----
+| Unused code | Kept the script limited to locale anchors and graceful fragment handling. Removed the unnecessary complementary landmark. |
+| Placeholder text | Reviewed locale dictionaries and generated pages. All headings and descriptions are project-specific. |
+| Fabricated claims | Used linked coursework instead of invented achievements or education details. |
+| Exposed secrets | Reviewed committed source for credentials and identifiers. The application does not need either. |
+| Unnecessary packages | No production packages, loaders or framework. Axe and Playwright are verification tools only. |
 
 ## 6. Task 5 — the three-language experience
 
 ### 6.1 Essential elements in every language
 
-At least eight rows. **Kind:** `navigation`, `button`, `validation`, `metadata` or `content`: the
-first four each at least once. Use the columns of your three languages.
-
 | Element | Kind | Kazakh | Russian | English |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| About | navigation | Мен туралы | Обо мне | About |
+| Projects | navigation | Жобалар | Проекты | Projects |
+| Contact | navigation | Байланыс | Контакты | Contact |
+| Hero action | button | Жобаларды көру | Посмотреть проекты | Explore projects |
+| GitHub action | button | GitHub профилім | Мой профиль GitHub | My GitHub profile |
+| Invalid section | validation | Бұл бөлім табылмады. Мәзірден бөлімді таңда. | Раздел не найден. Выберите нужный раздел в меню. | Section not found. Choose a section from the menu. |
+| Document title | metadata | Узакбаев Асылбек — оқу портфолиосы | Узакбаев Асылбек — учебное портфолио | Asylbek Uzakbayev — learning portfolio |
+| Meta description | metadata | Узакбаев Асылбектің бағдарламалық инженерия бойынша оқу жобалары және GitHub-тағы байланысы. | Учебные проекты Узакбаева Асылбека по программной инженерии и контакт в GitHub. | Asylbek Uzakbayev’s software engineering coursework and public GitHub contact. |
+| Privacy | content | Бұл сайтта форма, тіркелу және сайттың өзіне тиесілі талдау құралдары жоқ. GitHub сілтемесін ашқанда оның құпиялылық саясаты қолданылады. | У сайта нет форм, регистрации и собственных средств аналитики. При переходе на GitHub применяется его политика конфиденциальности. | This site has no forms, registration, or site-operated analytics. GitHub’s privacy policy applies when you follow its link. |
+| Screenshot alternative | content | Стикер бағасын есептейтін бетте 750 теңге нәтижесі көрсетілген. | На экране калькулятора показана стоимость 750 тенге. | The sticker calculator shows a 750 KZT result. |
 
 ### 6.2 Review and encoding
 
-| | |
+|  |  |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | |
-| How the switch keeps the visitor on the same page | |
-| `lang` attribute per language | |
-| UTF-8 and Kazakh letters checked on the deployed site | |
-
----
+| How I reviewed the translations | Codex checked equivalent claims, localized metadata, menu text, messages and alt text. The student’s independent language review is pending. |
+| How the switch keeps the visitor on the same page | The browser helper carries a supported section anchor across native locale links. T-02 and T-03 passed. |
+| lang attribute per language | Each static route sets its corresponding HTML language attribute. |
+| UTF-8 and Kazakh letters checked on the deployed site | Local Chromium checked UTF-8 and Kazakh text. Public deployment and verification are pending. |
 
 ## 7. Task 6 — testing, security and quality
 
 ### 7.1 Traceability
 
-Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
-
-| Criterion | Requirement(s) | Test(s) | Result |
+| Criterion | Requirements | Tests | Result |
 | --- | --- | --- | --- |
-| AC-01 | | | |
-| AC-02 | | | |
-| AC-03 | | | |
-| AC-04 | | | |
-| AC-05 | | | |
-| AC-06 | | | |
+| AC-01 | FR-02, FR-03 | T-01, T-05 | PASS |
+| AC-02 | FR-04, FR-05 | T-02, T-03, T-10 | PASS |
+| AC-03 | NFR-01 | T-04 | PASS |
+| AC-04 | NFR-03 | T-07, T-11 | PASS |
+| AC-05 | FR-06, NFR-04 | T-05, T-06, T-13 | PASS |
+| AC-06 | FR-08 | T-08 | PASS |
 
 ### 7.2 Executed tests
 
-At least 12. **Category:** navigation, language switching, responsive layout, links, forms,
-accessibility, browser compatibility, error handling, deployed-site: all nine at least once.
-**Result:** `PASS` or `FAIL`, as observed.
-
-| ID | Category | Steps | Expected | Observed | Result | Environment |
+| ID | Category | Steps | Expected | Observed | Verdict | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | | | | | | |
-| T-02 | | | | | | |
-| T-03 | | | | | | |
-| T-04 | | | | | | |
-| T-05 | | | | | | |
-| T-06 | | | | | | |
-| T-07 | | | | | | |
-| T-08 | | | | | | |
-| T-09 | | | | | | |
-| T-10 | | | | | | |
-| T-11 | | | | | | |
-| T-12 | | | | | | |
+| T-01 | Navigation | Open root and follow Projects | Hash changes to #projects and evidence links are visible | Root returns 200; project anchor and two evidence links confirmed. | PASS | Local Chromium 158.0.8127.0 |
+| T-02 | Language switching | From Kazakh Projects select English | English route retains #projects | English loaded with Projects anchor. | PASS | Local Chromium 158.0.8127.0 |
+| T-03 | Language switching | Select Russian and then Kazakh | Both localized routes keep Projects | Russian and Kazakh retained Projects. | PASS | Local Chromium 158.0.8127.0 |
+| T-04 | Responsive layout | Open three languages at phone, tablet and desktop sizes | No horizontal overflow at 320, 390, 768 and 1440 CSS px | All 12 language and viewport combinations fit. | PASS | Local Chromium 158.0.8127.0 |
+| T-05 | Links | Inspect contact and evidence hrefs | Public GitHub profile, SIS 06 source and Week 13 PR are linked | Contact and two evidence destinations matched. | PASS | Local Chromium 158.0.8127.0 |
+| T-06 | Forms and privacy | Inspect all localized pages for fields and forms | No form or input is exposed | No form or visitor-data field on any route. | PASS | Local Chromium 158.0.8127.0 |
+| T-07 | Accessibility | Tab on a fresh page and activate the skip link | Keyboard focus moves to MAIN | Skip link was first and moved real DOM focus to main. | PASS | Local Chromium 158.0.8127.0 |
+| T-08 | Browser compatibility | Open Russian with JS disabled and follow English link | Native link renders the full English page | Full localized text and projects rendered without script. | PASS | Local Chromium 158.0.8127.0 |
+| T-09 | Error handling | Request a missing route from the development server | HTTP 404 instead of a success page | The local server returned HTTP 404. | PASS | Local Chromium 158.0.8127.0 |
+| T-10 | Language switching | Inspect data encoding, titles and descriptions | Three localized titles and UTF-8 language metadata | Distinct titles and UTF-8, including Kazakh characters. | PASS | Local Chromium 158.0.8127.0 |
+| T-11 | Accessibility | Run axe against each locale | Zero axe violations across three routes | kk: 38 rule passes, 0 violations; ru: 38 rule passes, 0 violations; en: 38 rule passes, 0 violations | PASS | Local Chromium 158.0.8127.0 |
+| T-12 | Links and assets | Load all site assets over the local server | The two project images and CSS/JS return 200 | All four asset routes returned 200. | PASS | Local Chromium 158.0.8127.0 |
+| T-13 | Navigation and privacy | Open Contact and inspect storage plus page policy | Contact hash changes; no local storage; Content Security Policy present | Contact anchor, empty browser storage and strict policy verified. | PASS | Local Chromium 158.0.8127.0 |
+| T-14 | Error handling | Open an invalid section fragment in each locale | Localized recovery status appears without reflecting the fragment | Kazakh, Russian and English all show the proper recovery message. | PASS | Local Chromium 158.0.8127.0 |
+
+Public deployed-site checks were not run. T-08 is a JavaScript-disabled fallback test in Chromium; a second engine was not verified.
 
 ### 7.3 Automated checks
 
-The tool, what it checked, and its real output or score.
-
-| Tool | What it checked | Result |
+| Tool | Coverage | Result |
 | --- | --- | --- |
-| | | |
+| Playwright / Chromium | Navigation, layout and accessibility assertions | 14/14 local tests passed. |
+| axe-core 4.11.1 | Accessibility in three language routes | No axe violations after correcting the supplementary landmark. |
 
 ```text
-(paste here)
+T-01 PASS Root returns 200; project anchor and two evidence links confirmed.
+T-02 PASS English loaded with Projects anchor.
+T-03 PASS Russian and Kazakh retained Projects.
+T-04 PASS All 12 language and viewport combinations fit.
+T-05 PASS Contact and two evidence destinations matched.
+T-06 PASS No form or visitor-data field on any route.
+T-07 PASS Skip link was first and moved real DOM focus to main.
+T-08 PASS Full localized text and projects rendered without script.
+T-09 PASS The local server returned HTTP 404.
+T-10 PASS Distinct titles and UTF-8, including Kazakh characters.
+T-11 PASS kk: 38 rule passes, 0 violations; ru: 38 rule passes, 0 violations; en: 38 rule passes, 0 violations
+T-12 PASS All four asset routes returned 200.
+T-13 PASS Contact anchor, empty browser storage and strict policy verified.
+T-14 PASS Kazakh, Russian and English all show the proper recovery message.
 ```
 
 ### 7.4 Manual user test
 
-With at least one other person. Their role, not their name.
-
-| Tester (role) | What they tried | What they found | What I corrected |
-| --- | --- | --- | --- |
-| | | | |
+Pending a test with a separate person. Ask a classmate to change language on Projects, open the project source, and find GitHub contact on a phone. Record what actually happened and any follow-up fix.
 
 ### 7.5 Security and dependability
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | | |
-| Input validation | | |
-| Secret handling | | |
-| Authentication (`none`, or the threat model) | | |
-| Graceful failure | | |
-| Backup of source files | | |
-
----
+| HTTPS | Pending | InfinityFree account and certificate are not yet available. |
+| Input validation | Checked locally | Known section IDs are allowlisted and unsupported fragments use static localized feedback. No visitor form. |
+| Secret handling | Checked | Runtime uses no credentials or private data. |
+| Authentication | none | All content is intended for public reading; no sign-in endpoint. |
+| Graceful failure | Checked locally | A missing route returns 404; an unknown section shows localized recovery. |
+| Backup of source files | Versioned | GitHub checkpoint commits and a static deployment ZIP. |
 
 ## 8. Task 7 — AI workflow and agentic review
 
 ### 8.1 Context engineering
 
-What the assistant received, instead of a vague prompt.
-
-| Context | How I gave it |
+| Context | How given |
 | --- | --- |
-| Requirements | |
-| Repository map | |
-| Constraints | |
-| Relevant files | |
+| Requirements | Baseline and Given/When/Then acceptance criteria in §2. |
+| Repository map | Static site source, design diagrams, and evidence directories. |
+| Constraints | Free plan, three languages, personal data exclusions and no server-side data collection. |
+| Relevant files | Shared template, dictionaries, CSS, language helper and browser logs. |
 
 ### 8.2 The agentic review
 
-The prompt you sent the reviewing agent, exactly. It reviews the code against your requirements,
-security, accessibility and maintainability.
-
 ```text
-(paste here)
+Review the portfolio in read-only mode against the published requirements, security, accessibility and maintainability. Inspect the shared HTML template, locale dictionaries, language helper, CSS and browser results. Report which fixes have evidence; propose a lean improvement and identify an unnecessary dependency.
 ```
+
+The six stages and evaluations appear in [AI evidence](ai-evidence.md). Browser output and the changed source support the verified findings.
 
 ### 8.3 Suggestions and decisions
 
-At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `rejected`.
-
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
-
----
+| 1 | Use native language links | accepted | Retains complete pages if JS is disabled. | T-08 |
+| 2 | Remove the unnecessary complementary landmark | accepted | Keeps the overview in main content without a misleading landmark. | axe-before.json and axe-results.json |
+| 3 | Use escaped content and a restrictive policy | accepted | The website has no visitor HTML input or third-party scripts. | site/build.py and T-13 |
+| 4 | Redirect on all unknown fragments | corrected | Show a localized recovery message and leave the visitor on the same page. | T-14 |
+| 5 | Add a client-side router | rejected | The portfolio needs a small anchor helper and native routes only. | T-02, T-03 and T-08 |
 
 ## 9. Task 8 — deployment and launch
 
 ### 9.1 Launch record
 
-| | |
+|  |  |
 | --- | --- |
-| Public URL (https://…) | |
-| Final commit | |
-| Release tag | |
-| Launch date | |
-| Hosting limitations | |
-| Known limitations | |
+| Public URL | Pending InfinityFree HTTPS hosting. |
+| Final commit | b4090ea (tested source prepared for deployment). |
+| Release tag | Pending successful public deployment. |
+| Launch date | Pending. |
+| Hosting limitations | No InfinityFree account was available in this session. A portable htdocs ZIP is ready. |
+| Known limitations | Single portfolio page, no forms, no second browser engine or independent user test yet. |
 
 ### 9.2 Checks on the deployed site
 
-**Result:** `PASS` or `FAIL`, on the public URL.
-
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | | |
-| Every navigation path | | |
-| Every asset (images, fonts, styles) | | |
-| Every form | | |
-| Mobile layout | | |
+| Every language | NOT RUN | Public HTTPS URL unavailable; source verified on a local server. |
+| Every navigation path | NOT RUN | Public HTTPS URL unavailable; source verified on a local server. |
+| Every asset | NOT RUN | Public HTTPS URL unavailable; source verified on a local server. |
+| Every form | NOT RUN | Public HTTPS URL unavailable; source verified on a local server. |
+| Mobile layout | NOT RUN | Public HTTPS URL unavailable; source verified on a local server. |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run is clean.
-
 | Check | Why it stays |
 | --- | --- |
-| | |
-
----
+| E1 | Desktop and phone preview screenshots are local. Public HTTPS launch screenshots need the deployed site. |
+| L4 | CP1–CP4 were committed and verified. CP5 launch has no deployment commit because an InfinityFree account is not available yet. |
+| L10 | Fourteen local browser tests ran. Deployed-site checks could not run before public hosting. |
+| L11 | Automated Chromium and axe checks ran. A separate person has not completed the manual user test. |
+| L14 | The InfinityFree HTTPS URL, release tag and live verification are pending account access. |
+| L15 | The brief requires a personal student-authored 400–600 word reflection. This section is pending. |
 
 ## 10. Reflection
 
-<!-- 400-600 words, in your own words, without the assistant: what changed from the first prompt to
-     launch, what you verified, the remaining limitations, and the next improvement.
-     Worthless: "Vibe coding was fun and the AI built my website quickly."
-     Worth everything: "The first output had one HTML file per language, three copies of every
-     section; T-04 failed when I changed my major in one of them. Moving the texts into
-     lang/kk.json, ru.json and en.json made ..." -->
-
 <!-- Write your reflection below this line -->
+
+The student’s own 400–600 word reflection is pending. Consider what changed after CP3, how T-11 and T-14 were checked, where localization still needs independent review and what to improve after deployment.

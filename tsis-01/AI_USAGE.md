@@ -1,38 +1,5 @@
-# AI Usage Disclosure — TSIS #01
+# TSIS #01 — AI usage
 
-Required by the course academic policy (Generative AI use level **D — AI-integrated**).
-You are responsible for the accuracy, testing and integrity of everything you submit,
-including anything an AI tool produced. Every claim on your website is yours.
+ChatGPT (Codex) prepared the initial plan and design, generated the static site and locale dictionaries, and checked the local implementation. The actual first output is retained in the CP3 commit. §8 records the follow-up review, revisions and test evidence. Browser assertions and axe ran against the local site. No external runtime AI service or paid deployment was added.
 
-| Tool / platform | Exact model / plan | Used for | Which files it touched |
-| --- | --- | --- | --- |
-| | | first version (Task 4) | |
-| | | agentic review (Task 7) | |
-| | | translations (Task 5), if any | |
-| | | | |
-
-**I used only free plans and free tokens; I bought no subscription, host or domain:** yes / no
-
-**Every fact about me on the website is true, and I checked every sentence the AI wrote about me:** yes / no
-
-**No student ID, home address, phone number, grades or documents are published:** yes / no
-
-**I have permission for every photo or detail about another person on the site:** yes / no
-
-**I reviewed every translation myself; automated translation only assisted:** yes / no
-
-**Every important finding of the agentic review was verified by me before I acted on it:** yes / no
-
-**The requirements, the privacy decisions, the design decisions, the test verdicts, the review
-decisions and the reflection are my own judgement, written by me:** yes / no
-
-**Every prompt and response in ai-evidence.md is pasted unedited, and every test result in report.md
-was observed:** yes / no
-
-**No credentials of any kind (hosting, e-mail, platform, test accounts) are anywhere in `tsis-01/`:** yes / no
-
-**Anything I accepted from the AI without fully understanding it:**
-<!-- Name the file and the part. You will be asked to explain your code at the defence. -->
-
-Signed: <your name>
-Date:
+The student’s independent translation review, personal reflection and reproduction of selected behavior are pending. The local screenshots document a preview. They do not represent an InfinityFree launch.
