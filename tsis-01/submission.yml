@@ -25,15 +25,15 @@ counts:
   nonfunctional_requirements: 7
   user_stories: 6
   acceptance_criteria: 6
-  tests: 17
-  tests_passed: 17
+  tests: 20
+  tests_passed: 20
   exchanges: 6
 
 checker:
   pass: 22
   fail: 4
   error: 0
-  commit: "ca69b36"
+  commit: "4dae2e6"
   known_fails: [E1, L11, L14, L15]
 
 review_findings:
