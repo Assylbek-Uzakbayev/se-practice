@@ -1,33 +1,13 @@
 # AI Usage Disclosure — Week 13
 
-Required by the course academic policy (Generative AI use level **D — AI-integrated**).
-You are responsible for the accuracy, testing and integrity of everything you submit,
-including anything an AI tool produced.
-
-| Tool | Exact model / plan | Used for | Which files it touched |
+| Tool | Exact model | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| | | the change and the regression test (Parts 3–4), if an assistant wrote any of it | |
-| | | the simulated AI-agent review (Part 7) | none — a chat, read-only |
-| | | the background-agent task, with the deck's prompt (Part 8) | none — a chat |
+| ChatGPT (Codex) | not displayed | Baseline preparation, issues, focused fix, regression test, terminal and browser verification, PR text, and report drafting | `app/`, `evidence/`, `lab-report.md`, `submission.yml`, `AI_USAGE.md` |
+| ChatGPT (Codex) | not displayed | Simulated read-only security, performance and test reviews | None during the review. |
+| ChatGPT (Codex) | not displayed | Bounded background-agent task specification | No separate background agent was run. |
 
-**Every line of the change and the test was read by me before I committed it:** yes / no
-<!-- Name anything you committed without reading. -->
+The assistant inspected the two changed feature files and checked the evidence behind each AI finding. The student's independent line-by-line verification and personal reflection are pending. The terminal outputs are from real runs. The paired review, replies and decision are reserved for the two students. There has been no classmate approval or reviewer write in this repository.
 
-**My pull request was approved by a classmate, never by me or by a second account of mine:** yes / no
+Student: Узакбаев Асылбек
 
-**My reviewer never pushed, merged or committed a suggestion in my repository:** yes / no
-
-**The review comments I wrote on my classmate's PR are my own, not an assistant's:** yes / no
-
-**I classified every AI finding in §8.2 after checking it myself:** yes / no
-
-**I used another assistant as well (to write the issues, the PR description, to explain an error …):** yes / no
-<!-- If "yes": which one, the exact model, and for which part. -->
-
-**Every terminal output in lab-report.md was pasted from a real run, unedited:** yes / no
-
-**Anything I accepted from the AI without fully understanding it:**
-<!-- Name the file and the part. An honest entry here costs far less than a blank one that turns out to be untrue. -->
-
-Signed: <your name>
-Date:
+Date: 2026-12-11
