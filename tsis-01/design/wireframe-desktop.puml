@@ -1,0 +1,13 @@
+@startsalt
+title Portfolio desktop
+{
+{ Public name | [About] | [Projects] | [Contact] | [ҚАЗ] [РУС] [ENG] }
+{+
+  { Personal introduction | Skills and learning scope }
+  { [See projects] [GitHub] | Print Quote and Room Checker overview }
+}
+{ About and study interests | Current learning focus }
+{ Print Quote project | Room availability project }
+{ Contact | Privacy }
+}
+@endsalt

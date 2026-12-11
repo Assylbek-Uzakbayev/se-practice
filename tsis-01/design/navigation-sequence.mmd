@@ -1,0 +1,10 @@
+sequenceDiagram
+    actor V as Visitor
+    participant P as Current static page
+    participant H as Static host
+    V->>P: Open Projects
+    P-->>V: Show the Projects anchor
+    V->>P: Choose English
+    P->>H: Request English route with current anchor
+    H-->>V: Return English HTML
+    Note over V: Browser restores the Projects anchor
