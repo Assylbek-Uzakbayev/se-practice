@@ -102,8 +102,8 @@
     "id": "T-12",
     "category": "Links and assets",
     "steps": "Load all site assets over the local server",
-    "expected": "The two project images and CSS/JS return 200",
-    "observed": "All four asset routes returned 200.",
+    "expected": "The hero, project images and CSS/JS return 200",
+    "observed": "All five asset routes returned 200.",
     "verdict": "PASS",
     "env": "Local Chromium 158.0.8127.0"
   },
@@ -122,6 +122,33 @@
     "steps": "Open an invalid section fragment in each locale",
     "expected": "Localized recovery status appears without reflecting the fragment",
     "observed": "Kazakh, Russian and English all show the proper recovery message.",
+    "verdict": "PASS",
+    "env": "Local Chromium 158.0.8127.0"
+  },
+  {
+    "id": "T-18",
+    "category": "Navigation and education",
+    "steps": "Open Education and cycle through all three languages",
+    "expected": "Education anchor remains active with two education entries",
+    "observed": "All three languages retain Education and show two education entries and three coursework examples.",
+    "verdict": "PASS",
+    "env": "Local Chromium 158.0.8127.0"
+  },
+  {
+    "id": "T-19",
+    "category": "Projects and language switching",
+    "steps": "Open both case studies and switch language on each",
+    "expected": "All six study routes work with screenshots, evidence and return navigation",
+    "observed": "Both studies open in all three languages and fit a 320 px viewport.",
+    "verdict": "PASS",
+    "env": "Local Chromium 158.0.8127.0"
+  },
+  {
+    "id": "T-20",
+    "category": "Personal sections",
+    "steps": "Open Interests and Plans from the navigation",
+    "expected": "Both content sections have visible headings and preserve selected anchors",
+    "observed": "Interests and Plans are reachable from the navigation.",
     "verdict": "PASS",
     "env": "Local Chromium 158.0.8127.0"
   }

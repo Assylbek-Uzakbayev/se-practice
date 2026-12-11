@@ -260,13 +260,17 @@ Create a personal learning portfolio for Узакбаев Асылбек from re
 | T-16 | Deployed site / navigation | Select About, Projects and Contact in kk, ru and en | Every anchor corresponds to one existing section | All nine anchor and section checks matched. | PASS | Public InfinityFree in Chrome |
 | T-17 | Deployed site / assets and privacy | Inspect live English Projects and form count | Two loaded images with alt text, stylesheet present and zero forms | Both images loaded with alt text, stylesheet present, zero forms. | PASS | Public InfinityFree in Chrome |
 
+| T-18 | Navigation and education | Switch all three locales at Education | Education remains active and has two entries | Both entries and the three coursework examples rendered in each language. | PASS | Local Chromium |
+| T-19 | Project case studies | Open both case studies and switch each through all three languages | Six localized pages work | All six routes show screenshots and findings without overflow at 320 px. | PASS | Local Chromium |
+| T-20 | Personal sections | Navigate to Interests and Plans | Both sections have visible headings and stable anchors | Both anchors changed as expected. | PASS | Local Chromium |
+
 T-15 through T-17 exercised the public HTTPS site. T-08 is a JavaScript-disabled fallback test in Chromium. A second engine and a public phone-width check remain pending.
 
 ### 7.3 Automated checks
 
 | Tool | Coverage | Result |
 | --- | --- | --- |
-| Playwright / Chromium | Navigation, layout and accessibility assertions | 14/14 local tests passed. |
+| Playwright / Chromium | Navigation, layout and accessibility assertions | 17/17 local tests passed on the revised site. |
 | axe-core 4.11.1 | Accessibility in three language routes | No axe violations after correcting the supplementary landmark. |
 
 ```text
@@ -337,7 +341,8 @@ The six stages and evaluations appear in [AI evidence](ai-evidence.md). Browser 
 |  |  |
 | --- | --- |
 | Public URL | <https://asylbek-portfolio.infinityfreeapp.com/> |
-| Final commit | aca9f56 (tagged branch snapshot; its site source matches the deployed CP4 source). |
+| Original launch commit | aca9f56 (tagged CP5 snapshot). |
+| Final commit | aca9f56 (record for the initial launch). The later published design refresh is documented below. |
 | Release tag | tsis-01-release |
 | Launch date | 2026-12-11 (Asia/Qyzylorda). |
 | Hosting limitations | Free InfinityFree hosting. The host may challenge a first browser visit. The actual portfolio rendered successfully afterward. |
@@ -354,6 +359,12 @@ The six stages and evaluations appear in [AI evidence](ai-evidence.md). Browser 
 | Mobile layout | NOT RUN | Narrow-width tests passed locally on the same build files. A separate live phone-width check is pending. |
 
 [Live browser evidence](evidence/infinityfree-launch.md) · [Desktop screenshot](evidence/launch-desktop.jpg).
+
+### Design and content refresh
+
+The follow-up revision kept the three-language structure and public URL. It added a generated abstract hero artwork, user-supplied education, coursework experience, interests and plans. The two projects now have separate case-study pages in each language, with the documented problem, approach and test outcome. No unverified employers or job titles were added. The original release tag remains on the initial launch.
+
+[Updated live desktop screenshot](evidence/live-redesign.jpg). The 17 local browser checks passed, including T-18 through T-20 for education navigation, the six case-study routes, and the new personal sections. The updated CSS, hero image and translated study pages were confirmed on the public website.
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 

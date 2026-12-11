@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="$case_intro">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>$case_title — $brand</title>
+  <link rel="stylesheet" href="../assets/style.css?v=portfolio-3">
+</head>
+<body>
+  <a class="skip" href="#main">$skip</a>
+  <header class="header wrap">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">AU</span>$brand</a>
+    <nav aria-label="$nav" class="primary"><a href="./#projects">$back_to_projects</a><a href="./#contact">$contact_nav</a></nav>
+    <nav aria-label="$languages" class="locales">$locale_links</nav>
+  </header>
+  <main class="wrap case-page" id="main" tabindex="-1">
+    <a href="./#projects" class="back-link"><span aria-hidden="true">←</span> $back_to_projects</a>
+    <div class="case-header">
+      <p class="eyebrow">$case_tech</p>
+      <h1>$case_title</h1>
+      <p class="lead">$case_intro</p>
+    </div>
+    <figure class="project-window case-window">
+      <figcaption><span class="window-controls" aria-hidden="true"></span>$case_app</figcaption>
+      <img src="../assets/projects/$case_image" alt="$case_alt" width="$case_width" height="$case_height">
+    </figure>
+    <div class="experience case-notes">
+      <article><h2>$problem</h2><p>$case_problem</p></article>
+      <article><h2>$approach</h2><p>$case_approach</p></article>
+      <article><h2>$result</h2><p>$case_result</p></article>
+    </div>
+    <a class="button" href="$case_source">$case_source_label <span aria-hidden="true">→</span></a>
+  </main>
+  <footer class="wrap footer" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">$privacy_title</h2><p>$privacy_copy</p>
+  </footer>
+</body>
+</html>

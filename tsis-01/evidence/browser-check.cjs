@@ -25,7 +25,7 @@ const { chromium } = require('playwright');
       assert.equal(response.status(),200);
       await page.locator('.primary a[href="#projects"]').click();
       assert.equal(new URL(page.url()).hash,'#projects');
-      assert.equal(await page.locator('#projects article a').count(),2);
+      assert.equal(await page.locator('#projects article a[href^="https://github.com/"]').count(),2);
       return 'Root returns 200; project anchor and two evidence links confirmed.';
     });
     await test('T-02','Language switching','From Kazakh Projects select English','English route retains #projects',async()=>{
@@ -56,7 +56,7 @@ const { chromium } = require('playwright');
     });
     await test('T-05','Links','Inspect contact and evidence hrefs','Public GitHub profile, SIS 06 source and Week 13 PR are linked',async()=>{
       assert.equal(await page.locator('#contact a').getAttribute('href'),'https://github.com/Assylbek-Uzakbayev');
-      assert.deepEqual(await page.locator('#projects article a').evaluateAll(links=>links.map(x=>x.href)),[
+      assert.deepEqual(await page.locator('#projects article a[href^="https://github.com/"]').evaluateAll(links=>links.map(x=>x.href)),[
         'https://github.com/Assylbek-Uzakbayev/se-practice/tree/sis-06/sis-06',
         'https://github.com/Assylbek-Uzakbayev/se-practice/pull/14',
       ]);
@@ -125,12 +125,12 @@ const { chromium } = require('playwright');
       assert.ok(audit.every(item=>item.violations.length===0),JSON.stringify(audit));
       return audit.map(item=>item.lang+': '+item.passes+' rule passes, 0 violations').join('; ');
     });
-    await test('T-12','Links and assets','Load all site assets over the local server','The two project images and CSS/JS return 200',async()=>{
-      for(const asset of ['style.css','language.js','projects/print-quote.png','projects/room-check.png']){
+    await test('T-12','Links and assets','Load all site assets over the local server','The hero, project images and CSS/JS return 200',async()=>{
+      for(const asset of ['style.css','language.js','portfolio-hero.webp','projects/print-quote.png','projects/room-check.png']){
         const response=await context.request.get(base+'/assets/'+asset);
         assert.equal(response.status(),200);
       }
-      return 'All four asset routes returned 200.';
+      return 'All five asset routes returned 200.';
     });
     await test('T-13','Navigation and privacy','Open Contact and inspect storage plus page policy','Contact hash changes; no local storage; Content Security Policy present',async()=>{
       await page.goto(base+'/en/');
@@ -151,6 +151,44 @@ const { chromium } = require('playwright');
         assert.ok(!message.includes('missing-section'));
       }
       return 'Kazakh, Russian and English all show the proper recovery message.';
+    });
+    await test('T-18','Navigation and education','Open Education and cycle through all three languages','Education anchor remains active with two education entries',async()=>{
+      await page.goto(base+'/kk/');
+      await page.locator('.primary a[href="#education"]').click();
+      for(const lang of ['ru','en','kk']){
+        await page.locator('.locales a[hreflang="'+lang+'"]').click();
+        assert.equal(new URL(page.url()).hash,'#education');
+        assert.equal(await page.locator('#education article').count(),2);
+        assert.equal(await page.locator('.experience article').count(),3);
+      }
+      return 'All three languages retain Education and show two education entries and three coursework examples.';
+    });
+    await test('T-19','Projects and language switching','Open both case studies and switch language on each','All six study routes work with screenshots, evidence and return navigation',async()=>{
+      await page.setViewportSize({width:320,height:820});
+      await page.goto(base+'/kk/');
+      for(const [index,slug] of ['print-quote','room-availability'].entries()){
+        await page.locator('.case-link').nth(index).click();
+        for(const lang of ['kk','ru','en']){
+          await page.locator('.locales a[hreflang="'+lang+'"]').click();
+          assert.equal(new URL(page.url()).pathname,'/'+lang+'/'+slug+'.html');
+          assert.equal(await page.locator('.case-notes article').count(),3);
+          assert.equal(await page.locator('img').evaluate(img=>img.complete&&img.naturalWidth>0),true);
+          assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320);
+        }
+        await page.locator('.back-link').click();
+        assert.equal(new URL(page.url()).hash,'#projects');
+        await page.locator('.locales a[hreflang="kk"]').click();
+      }
+      return 'Both studies open in all three languages and fit a 320 px viewport.';
+    });
+    await test('T-20','Personal sections','Open Interests and Plans from the navigation','Both content sections have visible headings and preserve selected anchors',async()=>{
+      await page.goto(base+'/kk/');
+      for(const anchor of ['interests','plans']){
+        await page.locator('.primary a[href="#'+anchor+'"]').click();
+        assert.equal(new URL(page.url()).hash,'#'+anchor);
+        assert.equal(await page.locator('#'+anchor+' h2').isVisible(),true);
+      }
+      return 'Interests and Plans are reachable from the navigation.';
     });
     for (const [lang,width,name] of [['kk',1440,'preview-desktop'],['kk',390,'preview-mobile'],['kk',1150,'lang-kk'],['ru',1150,'lang-ru'],['en',1150,'lang-en']]) {
       await page.setViewportSize({width,height:920});

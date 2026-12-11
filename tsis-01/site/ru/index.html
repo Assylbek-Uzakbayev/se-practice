@@ -7,15 +7,15 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Узакбаев Асылбек — учебное портфолио</title>
-  <link rel="stylesheet" href="../assets/style.css">
-  <script src="../assets/language.js" defer></script>
+  <link rel="stylesheet" href="../assets/style.css?v=portfolio-3">
+  <script src="../assets/language.js?v=portfolio-3" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Перейти к основному содержанию</a>
   <header class="header wrap">
-    <a class="brand" href="#top"><span aria-hidden="true" class="mark">A</span>Асылбек</a>
+    <a class="brand" href="#top"><span aria-hidden="true" class="mark">AU</span>Асылбек</a>
     <nav aria-label="Основная навигация" class="primary">
-      <a href="#about">Обо мне</a><a href="#projects">Проекты</a><a href="#contact">Контакты</a>
+      <a href="#about">Обо мне</a><a href="#education">Образование</a><a href="#projects">Проекты</a><a href="#interests">Интересы</a><a href="#plans">Планы</a><a href="#contact">Контакты</a>
     </nav>
     <nav aria-label="Язык сайта" class="locales"><a href="../kk/" hreflang="kk" lang="kk">Қазақша</a><a href="../ru/" hreflang="ru" lang="ru" aria-current="page">Русский</a><a href="../en/" hreflang="en" lang="en">English</a></nav>
   </header>
@@ -24,45 +24,95 @@
     <p id="route-message" class="wrap route-message" role="status" hidden>Раздел не найден. Выберите нужный раздел в меню.</p>
     <section id="top" class="hero wrap" aria-labelledby="name">
       <div class="intro">
-        <p class="eyebrow">Программная инженерия</p>
+        <p class="eyebrow">Студент КБТУ · Программная инженерия</p>
         <h1 id="name">Узакбаев <span>Асылбек</span></h1>
-        <p class="lead">Я учусь создавать веб-приложения. Мне интересно реализовывать простые правила и проверять, как они работают в разных ситуациях.</p>
-        <a class="button" href="#projects">Посмотреть проекты <span aria-hidden="true">↓</span></a>
+        <p class="lead">Учусь в КБТУ. Создаю веб-интерфейсы и тестирую приложения. Учебные проекты помогают мне пройти путь от идеи до проверенного результата и исходного кода в GitHub.</p>
+        <div class="hero-actions">
+          <a class="button" href="#projects">Посмотреть проекты <span aria-hidden="true">↓</span></a>
+          <a class="text-button" href="https://github.com/Assylbek-Uzakbayev">Открыть GitHub <span aria-hidden="true">→</span></a>
+        </div>
       </div>
-      <div class="overview">
-        <h2>Как я работаю</h2>
-        <ol><li>Уточняю требования</li><li>Реализую решение</li><li>Проверяю результат</li></ol>
-        <p>Интерфейс · Логика · Тесты</p>
-      </div>
-    </section>
-
-    <section id="about" class="wrap section about" aria-labelledby="about-title">
-      <div><h2 id="about-title">Обо мне</h2><p>В учебных проектах я работаю с веб-интерфейсами, JavaScript и Git. Сравниваю, как приложение отвечает на обычные запросы, ошибки ввода и граничные значения.</p></div>
-      <div class="focus">
-        <h3>Направления обучения</h3><ul class="pills"><li>Веб-интерфейсы</li><li>Тестирование</li><li>Контроль версий</li></ul>
-        <h3>Следующая цель</h3><p>Лучше разобраться в доступности веб-интерфейсов и собрать портфолио небольших проектов, проверенных тестами.</p>
-      </div>
+      <figure class="hero-art">
+        <img src="../assets/portfolio-hero.webp" alt="" width="960" height="1200" fetchpriority="high">
+        <figcaption>От требования к результату</figcaption>
+      </figure>
     </section>
 
     <section id="projects" class="wrap section" aria-labelledby="projects-title">
       <h2 id="projects-title">Учебные проекты</h2>
       <div class="projects">
         <article class="card print">
-          <img src="../assets/projects/print-quote.png" alt="На экране калькулятора показана стоимость 750 тенге." loading="lazy" width="1100" height="730">
-          <p class="tech">JavaScript · Node-RED</p><h3>Расчёт стоимости стикеров</h3><p>Две версии калькулятора с одинаковыми правилами. Восемь общих сценариев проверяют правильный ответ, границы и случай, когда цена недоступна.</p>
-          <a href="https://github.com/Assylbek-Uzakbayev/se-practice/tree/sis-06/sis-06">Открыть код калькулятора <span aria-hidden="true">→</span></a>
+          <figure class="project-window">
+            <figcaption><span class="window-controls" aria-hidden="true"></span>Print Quote</figcaption>
+            <img src="../assets/projects/print-quote.png" alt="На экране калькулятора показана стоимость 750 тенге." loading="lazy" width="1100" height="730">
+          </figure>
+          <div class="card-copy">
+            <p class="tech">JavaScript · Node-RED</p><h3>Расчёт стоимости стикеров</h3><p>Две версии калькулятора с одинаковыми правилами. Восемь общих сценариев проверяют правильный ответ, границы и случай, когда цена недоступна.</p>
+            <div class="project-actions">
+              <a class="case-link" href="../ru/print-quote.html">Разбор проекта <span aria-hidden="true">→</span></a>
+              <a href="https://github.com/Assylbek-Uzakbayev/se-practice/tree/sis-06/sis-06">Открыть код калькулятора</a>
+            </div>
+          </div>
         </article>
         <article class="card room">
-          <img src="../assets/projects/room-check.png" alt="На экране проверки аудитории показан отказ для запроса на 121 минуту." loading="lazy" width="1280" height="1296">
-          <p class="tech">React · Vitest</p><h3>Проверка доступности аудитории</h3><p>Учебный проект проверяет, свободна ли аудитория в заданный промежуток. Если он превышает 120 минут, интерфейс поясняет ограничение и предлагает следующий шаг.</p>
-          <a href="https://github.com/Assylbek-Uzakbayev/se-practice/pull/14">Открыть код проверки аудиторий <span aria-hidden="true">→</span></a>
+          <figure class="project-window">
+            <figcaption><span class="window-controls" aria-hidden="true"></span>Room Availability</figcaption>
+            <img src="../assets/projects/room-check.png" alt="На экране проверки аудитории показан отказ для запроса на 121 минуту." loading="lazy" width="1280" height="1296">
+          </figure>
+          <div class="card-copy">
+            <p class="tech">React · Vitest</p><h3>Проверка доступности аудитории</h3><p>Учебный проект проверяет, свободна ли аудитория в заданный промежуток. Если он превышает 120 минут, интерфейс поясняет ограничение и предлагает следующий шаг.</p>
+            <div class="project-actions">
+              <a class="case-link" href="../ru/room-availability.html">Разбор проекта <span aria-hidden="true">→</span></a>
+              <a href="https://github.com/Assylbek-Uzakbayev/se-practice/pull/14">Открыть код проверки аудиторий</a>
+            </div>
+          </div>
         </article>
       </div>
     </section>
 
-    <section id="contact" class="wrap section contact" aria-labelledby="contact-title">
-      <div><h2 id="contact-title">Контакты</h2><p>По вопросам о проектах можно перейти в мой профиль GitHub.</p></div>
-      <a class="button secondary" href="https://github.com/Assylbek-Uzakbayev">Мой профиль GitHub <span aria-hidden="true">→</span></a>
+    <section id="about" class="wrap section about" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title">Обо мне</h2><p>В учебных проектах я работаю с веб-интерфейсами, JavaScript и Git. Сравниваю, как приложение отвечает на обычные запросы, ошибки ввода и граничные значения.</p>
+        <h3>Следующая цель</h3><p>Лучше разобраться в доступности веб-интерфейсов и собрать портфолио небольших проектов, проверенных тестами.</p>
+      </div>
+      <div class="focus">
+        <h3>Как я работаю</h3><ol class="workflow"><li>Уточняю требования</li><li>Реализую решение</li><li>Проверяю результат</li></ol>
+        <h3>Направления обучения</h3><ul class="pills"><li>Веб-интерфейсы</li><li>Тестирование</li><li>Контроль версий</li></ul>
+      </div>
+    </section>
+
+    <section id="education" class="wrap section" aria-labelledby="education-title">
+      <h2 id="education-title">Образование</h2>
+      <div class="education">
+        <article><h3>Казахстанско-Британский технический университет</h3><p>Учусь сейчас. Работаю над веб-проектами и практикую тестирование в рамках программной инженерии.</p></article>
+        <article><h3>Школа имени Абдоллы Карсакбаева</h3><p>Здесь я получил среднее образование.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="experience-title">
+      <h2 id="experience-title">Технический опыт</h2>
+      <p>Что я делал в учебных проектах</p>
+      <div class="experience">
+        <article><p class="tech">JavaScript · Node-RED</p><h3>Реализация одной функции двумя способами</h3><p>Сравнил калькуляторы стоимости стикеров на JavaScript и Node-RED с одинаковыми правилами ввода. Обе версии прошли восемь сценариев.</p></article>
+        <article><p class="tech">React · Vitest</p><h3>Разбор ошибки в интерфейсе</h3><p>В React-проекте появилось объяснение ограничения в 120 минут и регрессионный тест на 121 минуту. В ветке с исправлением прошли 32 теста.</p></article>
+        <article><p class="tech">HTML · CSS · JavaScript</p><h3>Публикация сайта на трёх языках</h3><p>Этот сайт использует HTML, CSS и JavaScript. Тексты хранятся отдельно, текущий раздел сохраняется при смене языка, а сайт работает на InfinityFree по HTTPS.</p></article>
+      </div>
+    </section>
+
+    <div class="wrap section interests-plans">
+      <section id="interests" aria-labelledby="interests-title">
+        <h2 id="interests-title">Интересы</h2><p>В свободное время играю на гитаре и пою. Слушаю казахские и английские песни и продолжаю учить английский.</p>
+      </section>
+      <section id="plans" aria-labelledby="plans-title">
+        <h2 id="plans-title">Планы</h2><p>Хочу глубже освоить React и JavaScript и делать интерфейсы, которыми удобно пользоваться на телефоне и с клавиатуры. В следующем проекте хочу запускать тесты автоматически через GitHub Actions.</p>
+      </section>
+    </div>
+
+    <section id="contact" class="wrap section" aria-labelledby="contact-title">
+      <div class="contact">
+        <div><h2 id="contact-title">Контакты</h2><p>По вопросам о проектах можно перейти в мой профиль GitHub.</p></div>
+        <a class="button secondary" href="https://github.com/Assylbek-Uzakbayev">Мой профиль GitHub <span aria-hidden="true">→</span></a>
+      </div>
     </section>
   </main>
 

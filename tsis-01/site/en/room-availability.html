@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="This coursework project checks whether a room is free for a requested time. When the request exceeds 120 minutes, the interface explains the limit and what to try next.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Room Availability Checker — Asylbek</title>
+  <link rel="stylesheet" href="../assets/style.css?v=portfolio-3">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="header wrap">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">AU</span>Asylbek</a>
+    <nav aria-label="Main navigation" class="primary"><a href="./#projects">All projects</a><a href="./#contact">Contact</a></nav>
+    <nav aria-label="Site language" class="locales"><a href="../kk/room-availability.html" hreflang="kk" lang="kk">Қазақша</a><a href="../ru/room-availability.html" hreflang="ru" lang="ru">Русский</a><a href="../en/room-availability.html" hreflang="en" lang="en" aria-current="page">English</a></nav>
+  </header>
+  <main class="wrap case-page" id="main" tabindex="-1">
+    <a href="./#projects" class="back-link"><span aria-hidden="true">←</span> All projects</a>
+    <div class="case-header">
+      <p class="eyebrow">React · Vitest</p>
+      <h1>Room Availability Checker</h1>
+      <p class="lead">This coursework project checks whether a room is free for a requested time. When the request exceeds 120 minutes, the interface explains the limit and what to try next.</p>
+    </div>
+    <figure class="project-window case-window">
+      <figcaption><span class="window-controls" aria-hidden="true"></span>Room Availability</figcaption>
+      <img src="../assets/projects/room-check.png" alt="The room checker shows why a 121-minute request was declined." width="1280" height="1296">
+    </figure>
+    <div class="experience case-notes">
+      <article><h2>Problem</h2><p>When the requested booking was longer than 120 minutes, the original notice did not explain the selected duration or what to do next.</p></article>
+      <article><h2>Approach</h2><p>The error now names the requested 121 minutes and explains the 120-minute limit. A regression test checks the updated message and the unchanged booking decision.</p></article>
+      <article><h2>Result</h2><p>All 32 tests passed on the fix branch. Booking decisions stayed the same. The change, test, and evidence are recorded in a GitHub pull request.</p></article>
+    </div>
+    <a class="button" href="https://github.com/Assylbek-Uzakbayev/se-practice/pull/14">View room checker code <span aria-hidden="true">→</span></a>
+  </main>
+  <footer class="wrap footer" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">Privacy</h2><p>This site has no forms, registration, or site-operated analytics. GitHub’s privacy policy applies when you follow its link.</p>
+  </footer>
+</body>
+</html>

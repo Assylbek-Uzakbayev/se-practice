@@ -1,6 +1,6 @@
 const languageLinks = document.querySelectorAll('.locales a');
 const routeMessage = document.getElementById('route-message');
-const sections = new Set(['#top', '#main', '#about', '#projects', '#contact']);
+const sections = new Set(['#top', '#main', '#about', '#education', '#projects', '#interests', '#plans', '#contact']);
 
 function syncLanguageLinks() {
   const hash = window.location.hash;
