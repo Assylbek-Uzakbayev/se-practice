@@ -1,0 +1,68 @@
+# week-13/submission.yml — your declaration for this lab.
+#
+# Facts only. Every explanation goes in lab-report.md; nothing here repeats prose.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run is the floor, not the grade.
+# If you cannot run Python, fill the file by hand against the comments — a malformed
+# file costs you nothing if the content is there.
+
+schema: 1
+week: "13"
+
+student:
+  name:
+  student_id:          # as in KBTU records, e.g. 00X000000
+  github:              # your GitHub username, the one that owns the repo
+
+assistant:
+  tool:                # the AI chat of Parts 7-8: ChatGPT, Claude, Gemini, Copilot Chat, ...
+  model:               # its exact model with its version, or: not displayed
+
+project:
+  starting_point:      # week-12 | week-11 | new
+  baseline_commit:     # the commit of Part 1: git rev-parse --short HEAD after the baseline commit
+  language:            # ts | js | py | other
+
+workflow:
+  issues:              # [4, 5]  GitHub's numbers of Issue #1 and Issue #2, as in lab-report.md 3.1
+  pull_request:        # 6       the number of your fix/duration-feedback -> week-13 PR, as in section 6
+  reviewer:            # your reviewer's GitHub username, as in section 1
+  reviewed_pr:         # the URL of the classmate's PR you reviewed, as in 7.2
+  decision:            # merged | no-merge   from 9.3
+
+counts:
+  cases_pass:          # C-cases with verdict PASS in lab-report.md 5.1
+  findings:            # rows in 8.2
+  findings_confirmed:  # rows in 8.2 classified confirmed
+
+checker:
+  # Numbers from YOUR last run of: python tests/check_workflow.py
+  # They must add up to the number of checks it runs (21).
+  # Report them as they came out.
+  # A FAIL you report and explain in lab-report.md costs you nothing extra. A hidden one costs the criterion.
+  pass:
+  fail:
+  error:
+  commit:              # the commit you ran the checker at: git rev-parse --short HEAD
+                       # (normally the commit just before you commit this file — that is fine)
+  known_fails: []      # every check ID that is still FAIL or ERROR, explained in lab-report.md 9.5, e.g. [E3]
+
+review_findings:
+  # Three or more facts the workflow taught you. One line each, and each one names what it is
+  # about: a case (C1-C7), an issue (#4), a gate, a reviewer comment, or a file.
+  # Worthless:        "Code review is useful"
+  # Worth everything: "C2: my first fix used >= 120, so 120 minutes became too_long - the reviewer caught it"
+  -
+  -
+  -
+
+honesty:
+  not_self_approved:             # yes | no   approved by a classmate, never by you or a second account
+  reviewer_never_pushed:         # yes | no   the reviewer never pushed, merged or committed in your repo
+  booking_decisions_unchanged:   # yes | no   every reason code in 5.1 is the same before and after
+  merged_only_through_gate:      # yes | no   merged only when every gate in 9.3 was yes
+  outputs_unedited:              # yes | no   every run in lab-report.md is pasted from a real terminal
+  ai_usage_disclosed:            # yes | no   AI_USAGE.md is complete
