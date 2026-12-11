@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="$description">
+  <meta name="referrer" content="no-referrer">
+  <title>$title</title>
+  <link rel="stylesheet" href="${root}assets/style.css">
+  <script src="${root}assets/language.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">$skip</a>
+  <header class="header wrap">
+    <a class="brand" href="#top"><span aria-hidden="true" class="mark">A</span>$brand</a>
+    <nav aria-label="$nav" class="primary">
+      <a href="#about">$about_nav</a><a href="#projects">$project_nav</a><a href="#contact">$contact_nav</a>
+    </nav>
+    <nav aria-label="$languages" class="locales">$locale_links</nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="top" class="hero wrap" aria-labelledby="name">
+      <div class="intro">
+        <p class="eyebrow">$eyebrow</p>
+        <h1 id="name">$first <span>$second</span></h1>
+        <p class="lead">$intro</p>
+        <a class="button" href="#projects">$hero_button <span aria-hidden="true">↓</span></a>
+      </div>
+      <aside class="overview" aria-label="$overview">
+        <h2>$overview</h2>
+        <ol>$overview_list</ol>
+        <p>$overview_note</p>
+      </aside>
+    </section>
+
+    <section id="about" class="wrap section about" aria-labelledby="about-title">
+      <div><h2 id="about-title">$about_title</h2><p>$about_copy</p></div>
+      <div class="focus">
+        <h3>$focus_label</h3><ul class="pills">$focus_list</ul>
+        <h3>$goal_title</h3><p>$goal</p>
+      </div>
+    </section>
+
+    <section id="projects" class="wrap section" aria-labelledby="projects-title">
+      <h2 id="projects-title">$project_title</h2>
+      <div class="projects">
+        <article class="card print">
+          <p class="tech">$project_1_meta</p><h3>$project_1</h3><p>$project_1_copy</p>
+          <a href="https://github.com/Assylbek-Uzakbayev/se-practice/tree/sis-06/sis-06">$project_1_link <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="card room">
+          <p class="tech">$project_2_meta</p><h3>$project_2</h3><p>$project_2_copy</p>
+          <a href="https://github.com/Assylbek-Uzakbayev/se-practice/pull/14">$project_2_link <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap section contact" aria-labelledby="contact-title">
+      <div><h2 id="contact-title">$contact_title</h2><p>$contact_copy</p></div>
+      <a class="button secondary" href="https://github.com/Assylbek-Uzakbayev">$contact_link <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="wrap footer" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">$privacy_title</h2><p>$privacy_copy</p>
+  </footer>
+</body>
+</html>
