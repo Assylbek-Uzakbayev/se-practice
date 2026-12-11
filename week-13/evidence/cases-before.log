@@ -1,0 +1,20 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+ RUN  v3.2.4 /workspace/scratch/92993eb49e91/week13-repo/week-13/app
+
+stdout | src/week13-probe.test.js > Week 13 fixed cases and their observed messages
+W13_CASE {"id":"C1","code":"invalid_time","message":"Start time must be earlier than end time."}
+W13_CASE {"id":"C2","code":"available","message":"Available"}
+W13_CASE {"id":"C3","code":"too_long","message":"Bookings cannot be longer than 120 minutes."}
+W13_CASE {"id":"C4","code":"overlap","message":"This interval overlaps an existing booking (B1)."}
+W13_CASE {"id":"C5","code":"room_blocked","message":"This room is blocked and cannot be booked."}
+W13_CASE {"id":"C6","code":"available","message":"Available"}
+W13_CASE {"id":"C7","code":"unchanged","message":"Exactly B1 and B2 remain."}
+
+ ✓ src/week13-probe.test.js (1 test) 5ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  18:16:20
+   Duration  470ms (transform 61ms, setup 0ms, collect 68ms, tests 5ms, environment 0ms, prepare 80ms)
+

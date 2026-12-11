@@ -1,0 +1,40 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+ RUN  v3.2.4 /workspace/scratch/92993eb49e91/week13-repo/week-13/app
+
+ ❯ src/duration-feedback.test.js (1 test | 1 failed) 10ms
+   × C3: 121 minutes is too_long and the message explains the 120-minute limit 9ms
+     → expected { available: false, …(1) } to deeply equal { available: false, …(1) }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/duration-feedback.test.js > C3: 121 minutes is too_long and the message explains the 120-minute limit
+AssertionError: expected { available: false, …(1) } to deeply equal { available: false, …(1) }
+
+- Expected
++ Received
+
+  {
+    "available": false,
+    "reasons": [
+-     "121 minutes is too long. A booking can last at most 120 minutes. Choose 120 minutes or less.",
++     "Bookings cannot be longer than 120 minutes.",
+    ],
+  }
+
+ ❯ src/duration-feedback.test.js:15:72
+     13| 
+     14|   expect(availabilityReason({ ...room, start, end, now })).toBe('too_l…
+     15|   expect(checkAvailability({ room, start, end, currentMinutes: now }))…
+       |                                                                        ^
+     16|     available: false,
+     17|     reasons: ['121 minutes is too long. A booking can last at most 120…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  18:16:21
+   Duration  300ms (transform 27ms, setup 0ms, collect 30ms, tests 10ms, environment 0ms, prepare 78ms)
+
