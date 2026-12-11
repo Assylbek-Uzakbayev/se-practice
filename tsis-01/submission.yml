@@ -13,11 +13,10 @@ assistant:
   model: not displayed
 
 site:
-  # InfinityFree account and live verification pending. This hash is the tested source.
-  url:
-  final_commit: "b4090ea"
-  release_tag:
-  launch_date:
+  url: "https://asylbek-portfolio.infinityfreeapp.com/"
+  final_commit: "aca9f56"
+  release_tag: tsis-01-release
+  launch_date: "2026-12-11"
   languages: [kk, ru, en]
   authentication: none
 
@@ -26,16 +25,16 @@ counts:
   nonfunctional_requirements: 7
   user_stories: 6
   acceptance_criteria: 6
-  tests: 14
-  tests_passed: 14
+  tests: 17
+  tests_passed: 17
   exchanges: 6
 
 checker:
-  pass: 20
-  fail: 6
+  pass: 22
+  fail: 4
   error: 0
-  commit: "34c90ef"
-  known_fails: [E1, L4, L10, L11, L14, L15]
+  commit: "ca69b36"
+  known_fails: [E1, L11, L14, L15]
 
 review_findings:
   - "T-11: the layout's nested aside triggered an axe landmark warning; the revised div removed it."

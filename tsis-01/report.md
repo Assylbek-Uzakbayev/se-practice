@@ -15,7 +15,7 @@
 | Exact model | not displayed |
 | Stack | HTML, CSS, browser JavaScript and Python 3 static generator. |
 | Languages | Kazakh (kk), Russian (ru), English (en). |
-| Hosting | InfinityFree free subdomain planned. Account and public HTTPS endpoint pending. |
+| Hosting | InfinityFree free hosting at <https://asylbek-portfolio.infinityfreeapp.com/>. |
 
 ## 2. Task 1 — requirements baseline and Agile plan
 
@@ -80,7 +80,7 @@
 | Plan and content inventory | FR-01, FR-02, FR-06, FR-07 | must | 1 | Baselined |
 | Implementation and localized routes | FR-03, FR-04, FR-05, FR-08 | must | 1 | Planned |
 | Accessibility and viewport review | NFR-01 through NFR-07 | must | 2 | Planned |
-| InfinityFree HTTPS launch | NFR-05 | must | 2 | Access pending |
+| InfinityFree HTTPS launch | NFR-05 | must | 2 | Published and verified over HTTPS |
 
 ### 2.5 Checkpoints
 
@@ -90,7 +90,7 @@
 | CP2 Design | 2026-12-11 | 625f5fe |  | Desktop and mobile wireframes and two editable UML diagrams. |
 | CP3 Prototype | 2026-12-11 | 49301f8 |  | First generated portfolio committed unchanged. |
 | CP4 Quality | 2026-12-11 | b4090ea |  | Local browser tests, accessibility correction, privacy checks and previews. |
-| CP5 Launch |  |  |  | InfinityFree HTTPS deployment and release verification are pending. |
+| CP5 Launch | 2026-12-11 | ca69b36 |  | Deployed the archive on InfinityFree and preserved real live evidence. |
 
 ## 3. Task 2 — content, privacy and ethics
 
@@ -222,7 +222,7 @@ Create a personal learning portfolio for Узакбаев Асылбек from re
 | How I reviewed the translations | Codex checked equivalent claims, localized metadata, menu text, messages and alt text. The student’s independent language review is pending. |
 | How the switch keeps the visitor on the same page | The browser helper carries a supported section anchor across native locale links. T-02 and T-03 passed. |
 | lang attribute per language | Each static route sets its corresponding HTML language attribute. |
-| UTF-8 and Kazakh letters checked on the deployed site | Local Chromium checked UTF-8 and Kazakh text. Public deployment and verification are pending. |
+| UTF-8 and Kazakh letters checked on the deployed site | Local Chromium checked UTF-8. The deployed Kazakh homepage displayed қазақша text, its title and labels correctly. |
 
 ## 7. Task 6 — testing, security and quality
 
@@ -256,7 +256,11 @@ Create a personal learning portfolio for Узакбаев Асылбек from re
 | T-13 | Navigation and privacy | Open Contact and inspect storage plus page policy | Contact hash changes; no local storage; Content Security Policy present | Contact anchor, empty browser storage and strict policy verified. | PASS | Local Chromium 158.0.8127.0 |
 | T-14 | Error handling | Open an invalid section fragment in each locale | Localized recovery status appears without reflecting the fragment | Kazakh, Russian and English all show the proper recovery message. | PASS | Local Chromium 158.0.8127.0 |
 
-Public deployed-site checks were not run. T-08 is a JavaScript-disabled fallback test in Chromium; a second engine was not verified.
+| T-15 | Deployed site / language switching | Open HTTPS and switch KK to RU to EN to KK from Projects | Localized page appears and preserves the Projects anchor | Russian and English title and language confirmed. Kazakh reloaded at Projects. | PASS | Public InfinityFree in Chrome |
+| T-16 | Deployed site / navigation | Select About, Projects and Contact in kk, ru and en | Every anchor corresponds to one existing section | All nine anchor and section checks matched. | PASS | Public InfinityFree in Chrome |
+| T-17 | Deployed site / assets and privacy | Inspect live English Projects and form count | Two loaded images with alt text, stylesheet present and zero forms | Both images loaded with alt text, stylesheet present, zero forms. | PASS | Public InfinityFree in Chrome |
+
+T-15 through T-17 exercised the public HTTPS site. T-08 is a JavaScript-disabled fallback test in Chromium. A second engine and a public phone-width check remain pending.
 
 ### 7.3 Automated checks
 
@@ -290,7 +294,7 @@ Pending a test with a separate person. Ask a classmate to change language on Pro
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | Pending | InfinityFree account and certificate are not yet available. |
+| HTTPS | Verified | The actual portfolio rendered over <https://asylbek-portfolio.infinityfreeapp.com/>. |
 | Input validation | Checked locally | Known section IDs are allowlisted and unsupported fragments use static localized feedback. No visitor form. |
 | Secret handling | Checked | Runtime uses no credentials or private data. |
 | Authentication | none | All content is intended for public reading; no sign-in endpoint. |
@@ -332,32 +336,32 @@ The six stages and evaluations appear in [AI evidence](ai-evidence.md). Browser 
 
 |  |  |
 | --- | --- |
-| Public URL | Pending InfinityFree HTTPS hosting. |
-| Final commit | b4090ea (tested source prepared for deployment). |
-| Release tag | Pending successful public deployment. |
-| Launch date | Pending. |
-| Hosting limitations | No InfinityFree account was available in this session. A portable htdocs ZIP is ready. |
-| Known limitations | Single portfolio page, no forms, no second browser engine or independent user test yet. |
+| Public URL | <https://asylbek-portfolio.infinityfreeapp.com/> |
+| Final commit | aca9f56 (tagged branch snapshot; its site source matches the deployed CP4 source). |
+| Release tag | tsis-01-release |
+| Launch date | 2026-12-11 (Asia/Qyzylorda). |
+| Hosting limitations | Free InfinityFree hosting. The host may challenge a first browser visit. The actual portfolio rendered successfully afterward. |
+| Known limitations | Single portfolio page. Contact is via GitHub. Live phone-width and independent user tests remain pending. |
 
 ### 9.2 Checks on the deployed site
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | NOT RUN | Public HTTPS URL unavailable; source verified on a local server. |
-| Every navigation path | NOT RUN | Public HTTPS URL unavailable; source verified on a local server. |
-| Every asset | NOT RUN | Public HTTPS URL unavailable; source verified on a local server. |
-| Every form | NOT RUN | Public HTTPS URL unavailable; source verified on a local server. |
-| Mobile layout | NOT RUN | Public HTTPS URL unavailable; source verified on a local server. |
+| Every language | PASS | Kazakh root plus kk, ru and en live locale routes rendered. Locale switching preserved Projects. |
+| Every navigation path | PASS | About, Projects and Contact each changed to the expected anchor and had a corresponding section in all three locales. |
+| Every asset | PASS | Both live project images loaded with alt text and the shared stylesheet was applied. Preserved language anchors exercised the JavaScript helper. System fonts require no download. |
+| Every form | PASS | No form appears on the live page. The interface offers a GitHub contact link. |
+| Mobile layout | NOT RUN | Narrow-width tests passed locally on the same build files. A separate live phone-width check is pending. |
+
+[Live browser evidence](evidence/infinityfree-launch.md) · [Desktop screenshot](evidence/launch-desktop.jpg).
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
 | Check | Why it stays |
 | --- | --- |
-| E1 | Desktop and phone preview screenshots are local. Public HTTPS launch screenshots need the deployed site. |
-| L4 | CP1–CP4 were committed and verified. CP5 launch has no deployment commit because an InfinityFree account is not available yet. |
-| L10 | Fourteen local browser tests ran. Deployed-site checks could not run before public hosting. |
+| E1 | Live desktop capture is included. The phone-width capture is local, and a live phone-width screenshot is still needed. |
 | L11 | Automated Chromium and axe checks ran. A separate person has not completed the manual user test. |
-| L14 | The InfinityFree HTTPS URL, release tag and live verification are pending account access. |
+| L14 | The HTTPS URL, date, tag and real public checks are recorded. A public phone-width verification is still pending. |
 | L15 | The brief requires a personal student-authored 400–600 word reflection. This section is pending. |
 
 ## 10. Reflection
