@@ -309,4 +309,6 @@ Checker result on the submission content: 16 PASS, 5 FAIL, 0 ERROR.
 
 <!-- Write your reflection below this line -->
 
+[English reflection draft](reflection-draft.md) — AI-assisted working copy for the student to revise in their own words.
+
 <!-- Student writes 80–150 words after the review exchange. Use an actual issue, case or reviewer comment and describe what it changed. -->
