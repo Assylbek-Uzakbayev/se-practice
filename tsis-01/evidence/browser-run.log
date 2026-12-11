@@ -1,0 +1,14 @@
+T-01 PASS Root returns 200; project anchor and two evidence links confirmed.
+T-02 PASS English loaded with Projects anchor.
+T-03 PASS Russian and Kazakh retained Projects.
+T-04 PASS All 12 language and viewport combinations fit.
+T-05 PASS Contact and two evidence destinations matched.
+T-06 PASS No form or visitor-data field on any route.
+T-07 PASS Skip link was first and moved real DOM focus to main.
+T-08 PASS Full localized text and projects rendered without script.
+T-09 PASS The local server returned HTTP 404.
+T-10 PASS Distinct titles and UTF-8, including Kazakh characters.
+T-11 PASS kk: 38 rule passes, 0 violations; ru: 38 rule passes, 0 violations; en: 38 rule passes, 0 violations
+T-12 PASS All four asset routes returned 200.
+T-13 PASS Contact anchor, empty browser storage and strict policy verified.
+T-14 PASS Kazakh, Russian and English all show the proper recovery message.

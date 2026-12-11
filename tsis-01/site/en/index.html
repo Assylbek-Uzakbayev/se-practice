@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Asylbek Uzakbayev’s software engineering coursework and public GitHub contact.">
   <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Asylbek Uzakbayev — learning portfolio</title>
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/language.js" defer></script>
@@ -20,6 +21,7 @@
   </header>
 
   <main id="main" tabindex="-1">
+    <p id="route-message" class="wrap route-message" role="status" hidden>Section not found. Choose a section from the menu.</p>
     <section id="top" class="hero wrap" aria-labelledby="name">
       <div class="intro">
         <p class="eyebrow">Software engineering</p>
@@ -27,11 +29,11 @@
         <p class="lead">I’m learning to build web applications. I enjoy implementing simple rules and testing how they work in different situations.</p>
         <a class="button" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
       </div>
-      <aside class="overview" aria-label="How I work">
+      <div class="overview">
         <h2>How I work</h2>
         <ol><li>Define requirements</li><li>Build the solution</li><li>Test the result</li></ol>
         <p>Interface · Logic · Testing</p>
-      </aside>
+      </div>
     </section>
 
     <section id="about" class="wrap section about" aria-labelledby="about-title">
@@ -46,19 +48,21 @@
       <h2 id="projects-title">Coursework projects</h2>
       <div class="projects">
         <article class="card print">
+          <img src="../assets/projects/print-quote.png" alt="The sticker calculator shows a 750 KZT result." loading="lazy" width="1100" height="730">
           <p class="tech">JavaScript · Node-RED</p><h3>Sticker Price Calculator</h3><p>Two versions of a sticker quote calculator follow the same rules. Eight shared scenarios cover expected quotes, boundary values, and an unavailable price.</p>
-          <a href="https://github.com/Assylbek-Uzakbayev/se-practice/tree/sis-06/sis-06">View calculator code <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/Assylbek-Uzakbayev/se-practice/tree/sis-06/sis-06">View calculator code <span aria-hidden="true">→</span></a>
         </article>
         <article class="card room">
+          <img src="../assets/projects/room-check.png" alt="The room checker shows why a 121-minute request was declined." loading="lazy" width="1280" height="1296">
           <p class="tech">React · Vitest</p><h3>Room Availability Checker</h3><p>This coursework project checks whether a room is free for a requested time. When the request exceeds 120 minutes, the interface explains the limit and what to try next.</p>
-          <a href="https://github.com/Assylbek-Uzakbayev/se-practice/pull/14">View room checker code <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/Assylbek-Uzakbayev/se-practice/pull/14">View room checker code <span aria-hidden="true">→</span></a>
         </article>
       </div>
     </section>
 
     <section id="contact" class="wrap section contact" aria-labelledby="contact-title">
       <div><h2 id="contact-title">Contact</h2><p>For questions about the projects, visit my GitHub profile.</p></div>
-      <a class="button secondary" href="https://github.com/Assylbek-Uzakbayev">My GitHub profile <span aria-hidden="true">↗</span></a>
+      <a class="button secondary" href="https://github.com/Assylbek-Uzakbayev">My GitHub profile <span aria-hidden="true">→</span></a>
     </section>
   </main>
 

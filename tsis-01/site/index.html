@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Узакбаев Асылбектің бағдарламалық инженерия бойынша оқу жобалары және GitHub-тағы байланысы.">
   <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Узакбаев Асылбек — оқу портфолиосы</title>
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/language.js" defer></script>
@@ -20,6 +21,7 @@
   </header>
 
   <main id="main" tabindex="-1">
+    <p id="route-message" class="wrap route-message" role="status" hidden>Бұл бөлім табылмады. Мәзірден бөлімді таңда.</p>
     <section id="top" class="hero wrap" aria-labelledby="name">
       <div class="intro">
         <p class="eyebrow">Бағдарламалық инженерия</p>
@@ -27,11 +29,11 @@
         <p class="lead">Мен веб-қосымшалар жасауды үйреніп жүрмін. Қарапайым ережелерді іске асырып, олардың әртүрлі жағдайда қалай жұмыс істейтінін тестілеуге қызығамын.</p>
         <a class="button" href="#projects">Жобаларды көру <span aria-hidden="true">↓</span></a>
       </div>
-      <aside class="overview" aria-label="Жұмыс тәсілім">
+      <div class="overview">
         <h2>Жұмыс тәсілім</h2>
         <ol><li>Талапты анықтау</li><li>Іске асыру</li><li>Тексеру</li></ol>
         <p>Интерфейс · Логика · Тест</p>
-      </aside>
+      </div>
     </section>
 
     <section id="about" class="wrap section about" aria-labelledby="about-title">
@@ -46,19 +48,21 @@
       <h2 id="projects-title">Оқу жобаларым</h2>
       <div class="projects">
         <article class="card print">
+          <img src="assets/projects/print-quote.png" alt="Стикер бағасын есептейтін бетте 750 теңге нәтижесі көрсетілген." loading="lazy" width="1100" height="730">
           <p class="tech">JavaScript · Node-RED</p><h3>Стикер бағасын есептеу</h3><p>Жапсырма бағасын бірдей ережемен есептейтін екі нұсқа. Сегіз ортақ сценарий дұрыс жауапты, шекті мәндерді және баға қолжетімсіз жағдайды тексереді.</p>
-          <a href="https://github.com/Assylbek-Uzakbayev/se-practice/tree/sis-06/sis-06">Баға есептегіштің кодын көру <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/Assylbek-Uzakbayev/se-practice/tree/sis-06/sis-06">Баға есептегіштің кодын көру <span aria-hidden="true">→</span></a>
         </article>
         <article class="card room">
+          <img src="assets/projects/room-check.png" alt="Бөлме тексергішінде 121 минуттық сұраныс қабылданбағаны көрсетілген." loading="lazy" width="1280" height="1296">
           <p class="tech">React · Vitest</p><h3>Бөлменің бос уақытын тексеру</h3><p>Бөлменің берілген уақыт аралығында бос екенін тексеретін оқу жобасы. Ұзақтығы 120 минуттан асып кетсе, интерфейс шекті және келесі қадамды түсіндіреді.</p>
-          <a href="https://github.com/Assylbek-Uzakbayev/se-practice/pull/14">Бөлме тексергіштің кодын көру <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/Assylbek-Uzakbayev/se-practice/pull/14">Бөлме тексергіштің кодын көру <span aria-hidden="true">→</span></a>
         </article>
       </div>
     </section>
 
     <section id="contact" class="wrap section contact" aria-labelledby="contact-title">
       <div><h2 id="contact-title">Байланыс</h2><p>Жобалар туралы сұрақтарың болса, GitHub профиліме өт.</p></div>
-      <a class="button secondary" href="https://github.com/Assylbek-Uzakbayev">GitHub профилім <span aria-hidden="true">↗</span></a>
+      <a class="button secondary" href="https://github.com/Assylbek-Uzakbayev">GitHub профилім <span aria-hidden="true">→</span></a>
     </section>
   </main>
 

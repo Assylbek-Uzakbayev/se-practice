@@ -1,0 +1,128 @@
+[
+  {
+    "id": "T-01",
+    "category": "Navigation",
+    "steps": "Open root and follow Projects",
+    "expected": "Hash changes to #projects and evidence links are visible",
+    "observed": "Root returns 200; project anchor and two evidence links confirmed.",
+    "verdict": "PASS",
+    "env": "Local Chromium 158.0.8127.0"
+  },
+  {
+    "id": "T-02",
+    "category": "Language switching",
+    "steps": "From Kazakh Projects select English",
+    "expected": "English route retains #projects",
+    "observed": "English loaded with Projects anchor.",
+    "verdict": "PASS",
+    "env": "Local Chromium 158.0.8127.0"
+  },
+  {
+    "id": "T-03",
+    "category": "Language switching",
+    "steps": "Select Russian and then Kazakh",
+    "expected": "Both localized routes keep Projects",
+    "observed": "Russian and Kazakh retained Projects.",
+    "verdict": "PASS",
+    "env": "Local Chromium 158.0.8127.0"
+  },
+  {
+    "id": "T-04",
+    "category": "Responsive layout",
+    "steps": "Open three languages at phone, tablet and desktop sizes",
+    "expected": "No horizontal overflow at 320, 390, 768 and 1440 CSS px",
+    "observed": "All 12 language and viewport combinations fit.",
+    "verdict": "PASS",
+    "env": "Local Chromium 158.0.8127.0"
+  },
+  {
+    "id": "T-05",
+    "category": "Links",
+    "steps": "Inspect contact and evidence hrefs",
+    "expected": "Public GitHub profile, SIS 06 source and Week 13 PR are linked",
+    "observed": "Contact and two evidence destinations matched.",
+    "verdict": "PASS",
+    "env": "Local Chromium 158.0.8127.0"
+  },
+  {
+    "id": "T-06",
+    "category": "Forms and privacy",
+    "steps": "Inspect all localized pages for fields and forms",
+    "expected": "No form or input is exposed",
+    "observed": "No form or visitor-data field on any route.",
+    "verdict": "PASS",
+    "env": "Local Chromium 158.0.8127.0"
+  },
+  {
+    "id": "T-07",
+    "category": "Accessibility",
+    "steps": "Tab on a fresh page and activate the skip link",
+    "expected": "Keyboard focus moves to MAIN",
+    "observed": "Skip link was first and moved real DOM focus to main.",
+    "verdict": "PASS",
+    "env": "Local Chromium 158.0.8127.0"
+  },
+  {
+    "id": "T-08",
+    "category": "Browser compatibility",
+    "steps": "Open Russian with JS disabled and follow English link",
+    "expected": "Native link renders the full English page",
+    "observed": "Full localized text and projects rendered without script.",
+    "verdict": "PASS",
+    "env": "Local Chromium 158.0.8127.0"
+  },
+  {
+    "id": "T-09",
+    "category": "Error handling",
+    "steps": "Request a missing route from the development server",
+    "expected": "HTTP 404 instead of a success page",
+    "observed": "The local server returned HTTP 404.",
+    "verdict": "PASS",
+    "env": "Local Chromium 158.0.8127.0"
+  },
+  {
+    "id": "T-10",
+    "category": "Language switching",
+    "steps": "Inspect data encoding, titles and descriptions",
+    "expected": "Three localized titles and UTF-8 language metadata",
+    "observed": "Distinct titles and UTF-8, including Kazakh characters.",
+    "verdict": "PASS",
+    "env": "Local Chromium 158.0.8127.0"
+  },
+  {
+    "id": "T-11",
+    "category": "Accessibility",
+    "steps": "Run axe against each locale",
+    "expected": "Zero axe violations across three routes",
+    "observed": "kk: 38 rule passes, 0 violations; ru: 38 rule passes, 0 violations; en: 38 rule passes, 0 violations",
+    "verdict": "PASS",
+    "env": "Local Chromium 158.0.8127.0"
+  },
+  {
+    "id": "T-12",
+    "category": "Links and assets",
+    "steps": "Load all site assets over the local server",
+    "expected": "The two project images and CSS/JS return 200",
+    "observed": "All four asset routes returned 200.",
+    "verdict": "PASS",
+    "env": "Local Chromium 158.0.8127.0"
+  },
+  {
+    "id": "T-13",
+    "category": "Navigation and privacy",
+    "steps": "Open Contact and inspect storage plus page policy",
+    "expected": "Contact hash changes; no local storage; Content Security Policy present",
+    "observed": "Contact anchor, empty browser storage and strict policy verified.",
+    "verdict": "PASS",
+    "env": "Local Chromium 158.0.8127.0"
+  },
+  {
+    "id": "T-14",
+    "category": "Error handling",
+    "steps": "Open an invalid section fragment in each locale",
+    "expected": "Localized recovery status appears without reflecting the fragment",
+    "observed": "Kazakh, Russian and English all show the proper recovery message.",
+    "verdict": "PASS",
+    "env": "Local Chromium 158.0.8127.0"
+  }
+]

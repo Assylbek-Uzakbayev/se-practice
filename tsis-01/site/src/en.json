@@ -15,12 +15,20 @@
   "intro": "I’m learning to build web applications. I enjoy implementing simple rules and testing how they work in different situations.",
   "hero_button": "Explore projects",
   "overview": "How I work",
-  "overview_steps": ["Define requirements", "Build the solution", "Test the result"],
+  "overview_steps": [
+    "Define requirements",
+    "Build the solution",
+    "Test the result"
+  ],
   "overview_note": "Interface · Logic · Testing",
   "about_title": "About me",
   "about_copy": "My coursework uses web interfaces, JavaScript, and Git. I compare how applications respond to ordinary requests, invalid input, and boundary values.",
   "focus_label": "Learning focus",
-  "focus_items": ["Web interfaces", "Testing", "Version control"],
+  "focus_items": [
+    "Web interfaces",
+    "Testing",
+    "Version control"
+  ],
   "goal_title": "Next goal",
   "goal": "Learn more about accessible web interfaces and build a portfolio of small projects backed by tests.",
   "project_title": "Coursework projects",
@@ -36,5 +44,8 @@
   "contact_copy": "For questions about the projects, visit my GitHub profile.",
   "contact_link": "My GitHub profile",
   "privacy_title": "Privacy",
-  "privacy_copy": "This site has no forms, registration, or site-operated analytics. GitHub’s privacy policy applies when you follow its link."
+  "privacy_copy": "This site has no forms, registration, or site-operated analytics. GitHub’s privacy policy applies when you follow its link.",
+  "print_image_alt": "The sticker calculator shows a 750 KZT result.",
+  "room_image_alt": "The room checker shows why a 121-minute request was declined.",
+  "invalid_section": "Section not found. Choose a section from the menu."
 }
