@@ -38,7 +38,7 @@ export function checkAvailability({ room, start, end, currentMinutes }) {
 
   // AC2: booking longer than 120 minutes.
   if (issues.tooLong) {
-    reasons.push('Bookings cannot be longer than 120 minutes.');
+    reasons.push(`${end - start} minutes is too long. A booking can last at most 120 minutes. Choose 120 minutes or less.`);
   }
 
   // AC4: overlap with existing bookings (touching endpoints allowed).
