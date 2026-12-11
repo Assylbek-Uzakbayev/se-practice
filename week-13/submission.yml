@@ -1,0 +1,49 @@
+schema: 1
+week: "13"
+
+student:
+  name: Узакбаев Асылбек
+  student_id: "24B032082"
+  github: Assylbek-Uzakbayev
+
+assistant:
+  tool: ChatGPT (Codex)
+  model: not displayed
+
+project:
+  starting_point: week-11
+  baseline_commit: "e201bb8"
+  language: js
+
+workflow:
+  issues: [12, 13]
+  pull_request: 14
+  # GitHub reviews documented with AI assistance. Human gate remains open.
+  reviewer: ullii04
+  reviewed_pr: https://github.com/ullii04/se-practice/pull/22
+  decision: no-merge
+
+counts:
+  cases_pass: 7
+  findings: 3
+  findings_confirmed: 3
+
+checker:
+  pass: 16
+  fail: 5
+  error: 0
+  commit: "54ccb57"
+  known_fails: [A1, L4, L7, L8, L13]
+
+review_findings:
+  - "C3: the old feedback gave the limit but omitted the attempted 121 minutes and next action."
+  - "C2: 120 minutes remains available after the feedback change."
+  - "C7: checking availability leaves exactly the two original fictional bookings."
+
+honesty:
+  not_self_approved: yes
+  reviewer_never_pushed: yes
+  booking_decisions_unchanged: yes
+  merged_only_through_gate: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes
