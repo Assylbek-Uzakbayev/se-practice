@@ -1,0 +1,53 @@
+schema: 1
+assignment: "sis-06"
+
+student:
+  name: Узакбаев Асылбек
+  student_id: "24B032082"
+  group: MON 16-00
+  github: Assylbek-Uzakbayev
+
+assistant:
+  tool: ChatGPT (Codex)
+  model: not displayed
+
+app:
+  name: Print Quote
+  language: javascript
+  lowcode_platform: Node-RED
+  starting_version: new
+
+counts:
+  test_cases: 8
+  code_pass: 8
+  lowcode_pass: 8
+  findings: 5
+  findings_confirmed: 4
+  fixes: 2
+  exchanges: 2
+
+decision:
+  selected: code-based
+  release: ready-with-conditions
+
+checker:
+  pass: 21
+  fail: 1
+  error: 0
+  commit: "881b947"
+  known_fails: [L16]
+
+review_findings:
+  - "finding 1: code/validate.mjs initially accepted 03 while Node-RED rejected it; the canonical quantity check fixed the mismatch."
+  - "finding 2: code/output.mjs now applies no-store and nosniff for HTML and JSON; the runtime checks observed both."
+  - "T8: a missing foil tariff returns a controlled 503 with total null; the suspected invalid multiplication did not occur."
+
+honesty:
+  tests_written_first: yes
+  review_was_read_only: yes
+  simulated_never_passed: yes
+  only_own_systems_tested: yes
+  runs_unedited: yes
+  # Application data is fictional. The named academic submission includes the student's authorized identity.
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes
