@@ -15,12 +15,12 @@
 | Stack | JavaScript, React, Vite, Vitest |
 | Test command | `cd week-13/app && npm test` |
 | My GitHub username | Assylbek-Uzakbayev |
-| My reviewer's GitHub username |  |
-| The classmate whose PR I review |  |
+| My reviewer's GitHub username | ullii04 |
+| The classmate whose PR I review | ullii04 |
 | AI chat | ChatGPT (Codex) |
 | Its exact model | not displayed |
 
-A classmate is available. Their GitHub username and PR link are pending. Week 12 was unavailable on the repository, so the course-approved Week 11 base was used.
+Paired with `ullii04`. Both GitHub reviews are labeled AI-assisted. Their links, the replies, and the actual gate status are recorded in §7 and §9. Week 12 was unavailable on the repository, so the course-approved Week 11 base was used.
 
 ## 2. Task 1 — the repository baseline
 
@@ -180,11 +180,26 @@ The patch only changes feedback on the existing duration rejection path. The 120
 
 ### 7.1 The review I received
 
-Pending. The classmate has yet to review PR #14. There are no review comments, replies, or approval to record.
+| Field | Evidence |
+| --- | --- |
+| Reviewer | ullii04 |
+| GitHub approval | [Approved with explicit AI assistance](https://github.com/Assylbek-Uzakbayev/se-practice/pull/14#pullrequestreview-6305226934). |
+| Screenshot | [GitHub approval and open state](evidence/pr-review.jpg). |
+
+- [Initial review](https://github.com/Assylbek-Uzakbayev/se-practice/pull/14#pullrequestreview-6305097601) requested evidence that 120 minutes returns available (C2) and that the two bookings remain unchanged (C7).
+- [Evidence reply](https://github.com/Assylbek-Uzakbayev/se-practice/pull/14#issuecomment-7632211275) linked the actual C2 and C7 output. The AI-assisted [follow-up](https://github.com/Assylbek-Uzakbayev/se-practice/pull/14#pullrequestreview-6305183396) repeated the request. The subsequent approval cited the [exact C2 line](evidence/cases-after.log#L7) and [exact C7 line](evidence/cases-after.log#L12) as justification.
+- The GitHub status is Approved. Independent human review and approval have yet to be confirmed, so the human review gate is still open.
 
 ### 7.2 The review I gave
 
-Pending. The classmate’s PR URL and review exchange are pending. This section is reserved for the student’s own comments and decision.
+| Field | Evidence |
+| --- | --- |
+| The pull request I reviewed | https://github.com/ullii04/se-practice/pull/22 |
+| Supplemental review | [AI-assisted comments](https://github.com/ullii04/se-practice/pull/22#pullrequestreview-6305148772) and [technical approval](https://github.com/ullii04/se-practice/pull/22#pullrequestreview-6305278487). |
+
+- [Comment about the message](https://github.com/ullii04/se-practice/pull/22#discussion_r4892838977) asked to name minutes explicitly. The new revision says “Choose 120 minutes or less.”
+- [Comment about C7](https://github.com/ullii04/se-practice/pull/22#discussion_r4892838987) asked the test to run the booking checks itself. The revision now runs C1–C6 against a copy and compares the two original bookings afterward.
+- [Revised head](https://github.com/ullii04/se-practice/pull/22/commits/e8937407270bb24f3d849334be5525fdae38cfd0) was tested in an isolated checkout. [Raw output](evidence/peer-review-retest.log) records 42/42 passing tests. The peer addressed both suggestions in code; no written reply in the threads has been verified. The student's own review decision remains pending.
 
 ## 8. Task 7 — the simulated AI-agent review
 
@@ -244,20 +259,22 @@ Start an isolated task branch from the Week 13 base. Inspect the availability ch
 | --- | --- | --- |
 | Issue is clear and linked to the PR | yes | #12 and #13 are linked in PR #14. |
 | Diff is focused; no secrets or unrelated changes | yes | The change and regression test are the only two files in the feature diff. |
-| Required tests pass and evidence is visible | yes | Vitest 32/32, C1–C7 and browser screenshots are recorded. |
-| Reviewer questions are answered | no | The review exchange is pending. |
-| Human reviewer approves before merge | no | No classmate approval recorded. |
+| Required tests pass and evidence is visible | yes | Vitest 32/32 at a9de3b1 on the [rerun](evidence/feature-review-retest.log). C1–C7 and UI captures are also recorded. |
+| Reviewer questions are answered | yes | The reply links the C2/C7 output and the later approval cites the same two checks. |
+| Human reviewer approves before merge | no | GitHub records an explicitly AI-assisted approval. The classmate’s independent human approval has yet to be confirmed. |
 
 **Decision:** NO MERGE
 
 |  |  |
 | --- | --- |
 | Merge commit (if merged) | None |
-| Blocker and next step | Wait for the classmate, address the review comments, and recheck all gates before merging. |
+| Blocker and next step | Ask the classmate to independently review the current diff and evidence, then record their own decision before reconsidering the merge. |
 
 `git log --oneline --graph -n 8 origin/week-13`
 
 ```text
+* 7c3aee5 week-13: record checker results and submission facts
+* 061c3d8 week-13: document the verified workflow and pending pair review
 * 8c52515 week-13: capture issues, C1–C7 runs and C3 browser evidence
 * e201bb8 week-13: baseline with README and .gitignore
 * a81e006 Initial commit: Completed Lab 2
@@ -271,22 +288,20 @@ Start an isolated task branch from the Week 13 base. Inspect the availability ch
 | Branch | fix/duration-feedback |
 | Commit IDs | 0a9a80d, a9de3b1 |
 | Pull request | https://github.com/Assylbek-Uzakbayev/se-practice/pull/14 |
-| Reviewer | Classmate username and review pending. |
+| Reviewer | ullii04. GitHub approval is recorded with explicit AI assistance; the course human review requirement remains pending. |
 | Test result | 31/31 baseline, 32/32 feature branch, C1–C7 passed; new C3 regression failed on the old copy. |
 | Final merge status | NO MERGE. PR #14 is open. |
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
-Checker result on the submission content: 14 PASS, 7 FAIL, 0 ERROR.
+Checker result on the submission content: 16 PASS, 5 FAIL, 0 ERROR.
 
 | Check | Reason |
 | --- | --- |
 | A1 | The C3 regression test is committed on the open feature branch. The merge gate keeps that test out of week-13 until human approval. |
-| E3 | The required screenshot will be captured after real paired review comments and replies exist. |
-| L1 | The student has a classmate; their GitHub username and PR link are pending. |
 | L4 | The checker looks for both files on week-13. The new test file is visible on the feature branch and is listed in the real PR diff. |
-| L7 | The classmate's review, answers and review decision are pending. |
-| L8 | The classmate's PR URL and the student's own reciprocal review are pending. |
+| L7 | AI-assisted activity is linked in §7.1. Independent classmate review and decision still need confirmation. |
+| L8 | The peer PR and AI-assisted technical feedback are linked in §7.2. The student’s own review and peer replies are pending. |
 | L13 | The student must write the 80–150 word personal reflection after the paired review. |
 
 

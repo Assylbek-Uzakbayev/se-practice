@@ -1,0 +1,17 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> smart-campus-room-checker@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.4 /workspace/scratch/92993eb49e91/w13-paired-check/own/week-13/app
+
+ ✓ src/duration-feedback.test.js (1 test) 3ms
+ ✓ src/explain.test.js (11 tests) 8ms
+ ✓ src/booking.test.js (20 tests) 7ms
+
+ Test Files  3 passed (3)
+      Tests  32 passed (32)
+   Start at  00:40:21
+   Duration  374ms (transform 68ms, setup 0ms, collect 121ms, tests 17ms, environment 1ms, prepare 243ms)
+
