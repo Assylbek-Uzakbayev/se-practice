@@ -1,0 +1,8 @@
+{"implementation": "lowcode", "id": "T1", "observed": {"status": 200, "code": "quoted", "message": "Total: 750 KZT.", "total": 750}, "verdict": "PASS"}
+{"implementation": "lowcode", "id": "T2", "observed": {"status": 200, "code": "quoted", "message": "Total: 2800 KZT.", "total": 2800}, "verdict": "PASS"}
+{"implementation": "lowcode", "id": "T3", "observed": {"status": 200, "code": "quoted", "message": "Total: 250 KZT.", "total": 250}, "verdict": "PASS"}
+{"implementation": "lowcode", "id": "T4", "observed": {"status": 200, "code": "quoted", "message": "Total: 12500 KZT.", "total": 12500}, "verdict": "PASS"}
+{"implementation": "lowcode", "id": "T5", "observed": {"status": 400, "code": "invalid_input", "message": "Choose a whole quantity from 1 to 50 and a listed finish.", "total": null}, "verdict": "PASS"}
+{"implementation": "lowcode", "id": "T6", "observed": {"status": 400, "code": "invalid_input", "message": "Choose a whole quantity from 1 to 50 and a listed finish.", "total": null}, "verdict": "PASS"}
+{"implementation": "lowcode", "id": "T7", "observed": [{"status": 200, "code": "quoted", "message": "Total: 2800 KZT.", "total": 2800}, {"status": 200, "code": "quoted", "message": "Total: 2800 KZT.", "total": 2800}], "verdict": "PASS"}
+{"implementation": "lowcode", "id": "T8", "observed": {"status": 503, "code": "rate_unavailable", "message": "The foil rate is unavailable. Choose another finish or try later.", "total": null}, "verdict": "PASS"}

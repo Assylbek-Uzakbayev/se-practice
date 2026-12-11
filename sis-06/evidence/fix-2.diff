@@ -1,0 +1,18 @@
+diff --git a/sis-06/code/output.mjs b/sis-06/code/output.mjs
+index bda3e0b..c9fbe41 100644
+--- a/sis-06/code/output.mjs
++++ b/sis-06/code/output.mjs
+@@ -6 +6,8 @@ export function respond(res, result, html) {
+-  res.statusCode = result?.status ?? 200;
++  const contentType = html ? 'text/html' : 'application/json';
++  res.writeHead(result?.status ?? 200, {
++    'Content-Type': contentType + '; charset=utf-8',
++    'Cache-Control': 'no-store',
++    'X-Content-Type-Options': 'nosniff',
++    'Referrer-Policy': 'no-referrer',
++  });
++
+@@ -8 +14,0 @@ export function respond(res, result, html) {
+-    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+@@ -12 +17,0 @@ export function respond(res, result, html) {
+-    res.setHeader('Content-Type', 'application/json; charset=utf-8');

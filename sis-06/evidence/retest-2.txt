@@ -1,0 +1,14 @@
+4186 HTTP 400 / invalid_input: quantity=03&finish=matte
+4186 HTTP 400 / invalid_input: quantity=1&quantity=3&finish=matte
+4186 HTTP 400 / invalid_input: quantity=51&finish=matte
+4186 HTTP 400 / invalid_input: quantity=3&finish=unlisted
+4186 HTTP 400 / invalid_input: quantity=7777777777777777777777777777777777777777777777777777777777777
+4186 HTTP 200 / 750 KZT: Cache-Control=no-store; X-Content-Type-Options=nosniff
+4186 HTML result and no-store verified
+4187 HTTP 400 / invalid_input: quantity=03&finish=matte
+4187 HTTP 400 / invalid_input: quantity=1&quantity=3&finish=matte
+4187 HTTP 400 / invalid_input: quantity=51&finish=matte
+4187 HTTP 400 / invalid_input: quantity=3&finish=unlisted
+4187 HTTP 400 / invalid_input: quantity=7777777777777777777777777777777777777777777777777777777777777
+4187 HTTP 200 / 750 KZT: Cache-Control=no-store; X-Content-Type-Options=nosniff
+4187 HTML result and no-store verified

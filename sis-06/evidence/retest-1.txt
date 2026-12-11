@@ -1,0 +1,2 @@
+03 matte: {'status': 400, 'code': 'invalid_input', 'message': 'Choose a whole quantity from 1 to 50 and a listed finish.', 'total': None}
+3 matte: {'status': 200, 'code': 'quoted', 'message': 'Total: 750 KZT.', 'total': 750}
