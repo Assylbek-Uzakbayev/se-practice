@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Две версии калькулятора с одинаковыми правилами. Восемь общих сценариев проверяют правильный ответ, границы и случай, когда цена недоступна.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Расчёт стоимости стикеров — Асылбек</title>
+  <link rel="stylesheet" href="../assets/style.css?v=portfolio-3">
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к основному содержанию</a>
+  <header class="header wrap">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">AU</span>Асылбек</a>
+    <nav aria-label="Основная навигация" class="primary"><a href="./#projects">Все проекты</a><a href="./#contact">Контакты</a></nav>
+    <nav aria-label="Язык сайта" class="locales"><a href="../kk/print-quote.html" hreflang="kk" lang="kk">Қазақша</a><a href="../ru/print-quote.html" hreflang="ru" lang="ru" aria-current="page">Русский</a><a href="../en/print-quote.html" hreflang="en" lang="en">English</a></nav>
+  </header>
+  <main class="wrap case-page" id="main" tabindex="-1">
+    <a href="./#projects" class="back-link"><span aria-hidden="true">←</span> Все проекты</a>
+    <div class="case-header">
+      <p class="eyebrow">JavaScript · Node-RED</p>
+      <h1>Расчёт стоимости стикеров</h1>
+      <p class="lead">Две версии калькулятора с одинаковыми правилами. Восемь общих сценариев проверяют правильный ответ, границы и случай, когда цена недоступна.</p>
+    </div>
+    <figure class="project-window case-window">
+      <figcaption><span class="window-controls" aria-hidden="true"></span>Print Quote</figcaption>
+      <img src="../assets/projects/print-quote.png" alt="На экране калькулятора показана стоимость 750 тенге." width="1100" height="730">
+    </figure>
+    <div class="experience case-notes">
+      <article><h2>Задача</h2><p>Два калькулятора стикеров должны выдавать одинаковый результат для одинаковых данных. Дробные числа, лишние нули и отсутствующий тариф нужно обрабатывать явно.</p></article>
+      <article><h2>Решение</h2><p>Одна версия написана на JavaScript, вторая собрана в Node-RED. Для обеих действуют одинаковые правила ввода. Дополнительная проверка обнаружила, что JavaScript принимал 03, после чего проверку исправили.</p></article>
+      <article><h2>Результат</h2><p>Обе версии прошли 8 из 8 сценариев. Три матовых стикера стоят 750 тенге в обеих версиях. При отсутствии цены фольги обе версии возвращают 503.</p></article>
+    </div>
+    <a class="button" href="https://github.com/Assylbek-Uzakbayev/se-practice/tree/sis-06/sis-06">Открыть код калькулятора <span aria-hidden="true">→</span></a>
+  </main>
+  <footer class="wrap footer" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">Конфиденциальность</h2><p>У сайта нет форм, регистрации и собственных средств аналитики. При переходе на GitHub применяется его политика конфиденциальности.</p>
+  </footer>
+</body>
+</html>

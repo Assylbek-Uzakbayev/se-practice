@@ -1,0 +1,11 @@
+@startuml
+component "Locale dictionaries" as Locales
+component "Python builder" as Build
+component "HTML template" as Template
+component "Static pages" as Pages
+component "Shared CSS and anchor helper" as Assets
+Locales --> Build
+Template --> Build
+Build --> Pages
+Pages --> Assets
+@enduml

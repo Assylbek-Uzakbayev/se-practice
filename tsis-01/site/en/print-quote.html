@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Two versions of a sticker quote calculator follow the same rules. Eight shared scenarios cover expected quotes, boundary values, and an unavailable price.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Sticker Price Calculator — Asylbek</title>
+  <link rel="stylesheet" href="../assets/style.css?v=portfolio-3">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="header wrap">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">AU</span>Asylbek</a>
+    <nav aria-label="Main navigation" class="primary"><a href="./#projects">All projects</a><a href="./#contact">Contact</a></nav>
+    <nav aria-label="Site language" class="locales"><a href="../kk/print-quote.html" hreflang="kk" lang="kk">Қазақша</a><a href="../ru/print-quote.html" hreflang="ru" lang="ru">Русский</a><a href="../en/print-quote.html" hreflang="en" lang="en" aria-current="page">English</a></nav>
+  </header>
+  <main class="wrap case-page" id="main" tabindex="-1">
+    <a href="./#projects" class="back-link"><span aria-hidden="true">←</span> All projects</a>
+    <div class="case-header">
+      <p class="eyebrow">JavaScript · Node-RED</p>
+      <h1>Sticker Price Calculator</h1>
+      <p class="lead">Two versions of a sticker quote calculator follow the same rules. Eight shared scenarios cover expected quotes, boundary values, and an unavailable price.</p>
+    </div>
+    <figure class="project-window case-window">
+      <figcaption><span class="window-controls" aria-hidden="true"></span>Print Quote</figcaption>
+      <img src="../assets/projects/print-quote.png" alt="The sticker calculator shows a 750 KZT result." width="1100" height="730">
+    </figure>
+    <div class="experience case-notes">
+      <article><h2>Problem</h2><p>Two sticker calculators should return the same result for the same input. Fractional counts, extra leading zeroes, and unavailable prices need clear handling.</p></article>
+      <article><h2>Approach</h2><p>One implementation uses JavaScript and the other uses Node-RED. Both follow the same input contract. A supplemental check found that JavaScript accepted 03, and the validation was updated.</p></article>
+      <article><h2>Result</h2><p>Both implementations passed all eight scenarios. Three matte stickers returned 750 KZT in each. Both returned 503 when the foil price was unavailable.</p></article>
+    </div>
+    <a class="button" href="https://github.com/Assylbek-Uzakbayev/se-practice/tree/sis-06/sis-06">View calculator code <span aria-hidden="true">→</span></a>
+  </main>
+  <footer class="wrap footer" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">Privacy</h2><p>This site has no forms, registration, or site-operated analytics. GitHub’s privacy policy applies when you follow its link.</p>
+  </footer>
+</body>
+</html>

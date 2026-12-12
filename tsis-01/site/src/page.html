@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="$description">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>$title</title>
+  <link rel="stylesheet" href="${root}assets/style.css?v=portfolio-3">
+  <script src="${root}assets/language.js?v=portfolio-3" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">$skip</a>
+  <header class="header wrap">
+    <a class="brand" href="#top"><span aria-hidden="true" class="mark">AU</span>$brand</a>
+    <nav aria-label="$nav" class="primary">
+      <a href="#about">$about_nav</a><a href="#education">$education_nav</a><a href="#projects">$project_nav</a><a href="#interests">$interests</a><a href="#plans">$plans</a><a href="#contact">$contact_nav</a>
+    </nav>
+    <nav aria-label="$languages" class="locales">$locale_links</nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <p id="route-message" class="wrap route-message" role="status" hidden>$invalid_section</p>
+    <section id="top" class="hero wrap" aria-labelledby="name">
+      <div class="intro">
+        <p class="eyebrow">$eyebrow</p>
+        <h1 id="name">$first <span>$second</span></h1>
+        <p class="lead">$intro</p>
+        <div class="hero-actions">
+          <a class="button" href="#projects">$hero_button <span aria-hidden="true">↓</span></a>
+          <a class="text-button" href="https://github.com/Assylbek-Uzakbayev">$github_action <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="${root}assets/portfolio-hero.webp" alt="" width="960" height="1200" fetchpriority="high">
+        <figcaption>$workflow_caption</figcaption>
+      </figure>
+    </section>
+
+    <section id="projects" class="wrap section" aria-labelledby="projects-title">
+      <h2 id="projects-title">$project_title</h2>
+      <div class="projects">
+        <article class="card print">
+          <figure class="project-window">
+            <figcaption><span class="window-controls" aria-hidden="true"></span>Print Quote</figcaption>
+            <img src="${root}assets/projects/print-quote.png" alt="$print_image_alt" loading="lazy" width="1100" height="730">
+          </figure>
+          <div class="card-copy">
+            <p class="tech">$project_1_meta</p><h3>$project_1</h3><p>$project_1_copy</p>
+            <div class="project-actions">
+              <a class="case-link" href="$case_1_href">$case_action <span aria-hidden="true">→</span></a>
+              <a href="https://github.com/Assylbek-Uzakbayev/se-practice/tree/sis-06/sis-06">$project_1_link</a>
+            </div>
+          </div>
+        </article>
+        <article class="card room">
+          <figure class="project-window">
+            <figcaption><span class="window-controls" aria-hidden="true"></span>Room Availability</figcaption>
+            <img src="${root}assets/projects/room-check.png" alt="$room_image_alt" loading="lazy" width="1280" height="1296">
+          </figure>
+          <div class="card-copy">
+            <p class="tech">$project_2_meta</p><h3>$project_2</h3><p>$project_2_copy</p>
+            <div class="project-actions">
+              <a class="case-link" href="$case_2_href">$case_action <span aria-hidden="true">→</span></a>
+              <a href="https://github.com/Assylbek-Uzakbayev/se-practice/pull/14">$project_2_link</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="wrap section about" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title">$about_title</h2><p>$about_copy</p>
+        <h3>$goal_title</h3><p>$goal</p>
+      </div>
+      <div class="focus">
+        <h3>$overview</h3><ol class="workflow">$overview_list</ol>
+        <h3>$focus_label</h3><ul class="pills">$focus_list</ul>
+      </div>
+    </section>
+
+    <section id="education" class="wrap section" aria-labelledby="education-title">
+      <h2 id="education-title">$education_title</h2>
+      <div class="education">
+        <article><h3>$university</h3><p>$university_copy</p></article>
+        <article><h3>$school</h3><p>$school_copy</p></article>
+      </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="experience-title">
+      <h2 id="experience-title">$experience_title</h2>
+      <p>$experience_intro</p>
+      <div class="experience">
+        <article><p class="tech">JavaScript · Node-RED</p><h3>$experience_1</h3><p>$experience_1_copy</p></article>
+        <article><p class="tech">React · Vitest</p><h3>$experience_2</h3><p>$experience_2_copy</p></article>
+        <article><p class="tech">HTML · CSS · JavaScript</p><h3>$experience_3</h3><p>$experience_3_copy</p></article>
+      </div>
+    </section>
+
+    <div class="wrap section interests-plans">
+      <section id="interests" aria-labelledby="interests-title">
+        <h2 id="interests-title">$interests</h2><p>$interests_copy</p>
+      </section>
+      <section id="plans" aria-labelledby="plans-title">
+        <h2 id="plans-title">$plans</h2><p>$plans_copy</p>
+      </section>
+    </div>
+
+    <section id="contact" class="wrap section" aria-labelledby="contact-title">
+      <div class="contact">
+        <div><h2 id="contact-title">$contact_title</h2><p>$contact_copy</p></div>
+        <a class="button secondary" href="https://github.com/Assylbek-Uzakbayev">$contact_link <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">$privacy_title</h2><p>$privacy_copy</p>
+  </footer>
+</body>
+</html>

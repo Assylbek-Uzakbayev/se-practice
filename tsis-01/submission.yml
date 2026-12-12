@@ -1,0 +1,52 @@
+schema: 1
+assignment: "tsis-01"
+
+student:
+  name: Узакбаев Асылбек
+  # The TSIS handout prohibits public disclosure of student IDs.
+  student_id:
+  group: MON 16-00
+  github: Assylbek-Uzakbayev
+
+assistant:
+  tool: ChatGPT (Codex)
+  model: not displayed
+
+site:
+  url: "https://asylbek-portfolio.infinityfreeapp.com/"
+  final_commit: "aca9f56"
+  release_tag: tsis-01-release
+  launch_date: "2026-12-11"
+  languages: [kk, ru, en]
+  authentication: none
+
+counts:
+  functional_requirements: 8
+  nonfunctional_requirements: 7
+  user_stories: 6
+  acceptance_criteria: 6
+  tests: 20
+  tests_passed: 20
+  exchanges: 6
+
+checker:
+  pass: 22
+  fail: 4
+  error: 0
+  commit: "4dae2e6"
+  known_fails: [E1, L11, L14, L15]
+
+review_findings:
+  - "T-11: the layout's nested aside triggered an axe landmark warning; the revised div removed it."
+  - "T-02 and T-03: language switching retains the Projects anchor."
+  - "T-14: unknown section IDs show localized feedback and are never echoed."
+
+honesty:
+  free_plans_only: yes
+  content_truthful: yes
+  no_private_data_published: yes
+  permissions_obtained: yes
+  translations_reviewed: no
+  # Raw browser logs are preserved; AI stage records include assistant evaluations.
+  runs_unedited: no
+  ai_usage_disclosed: yes

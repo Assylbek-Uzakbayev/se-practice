@@ -1,0 +1,20 @@
+[
+  {
+    "lang": "kk",
+    "version": "4.11.1",
+    "violations": [],
+    "passes": 38
+  },
+  {
+    "lang": "ru",
+    "version": "4.11.1",
+    "violations": [],
+    "passes": 38
+  },
+  {
+    "lang": "en",
+    "version": "4.11.1",
+    "violations": [],
+    "passes": 38
+  }
+]

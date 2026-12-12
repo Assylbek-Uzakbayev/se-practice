@@ -1,0 +1,38 @@
+[
+  {
+    "lang": "kk",
+    "version": "4.11.1",
+    "violations": [
+      {
+        "id": "landmark-complementary-is-top-level",
+        "impact": "moderate",
+        "nodes": 1
+      }
+    ],
+    "passes": 37
+  },
+  {
+    "lang": "ru",
+    "version": "4.11.1",
+    "violations": [
+      {
+        "id": "landmark-complementary-is-top-level",
+        "impact": "moderate",
+        "nodes": 1
+      }
+    ],
+    "passes": 37
+  },
+  {
+    "lang": "en",
+    "version": "4.11.1",
+    "violations": [
+      {
+        "id": "landmark-complementary-is-top-level",
+        "impact": "moderate",
+        "nodes": 1
+      }
+    ],
+    "passes": 37
+  }
+]

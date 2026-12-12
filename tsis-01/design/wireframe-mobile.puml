@@ -1,0 +1,16 @@
+@startsalt
+title Portfolio phone
+{
+  { Public name | [ҚАЗ] [РУС] [ENG] }
+  { [About] | [Projects] | [Contact] }
+  {+
+    Introduction
+    [See projects] [GitHub]
+    Skills and learning scope
+  }
+  { About and study interests }
+  { Print Quote }
+  { Room availability }
+  { Contact and privacy }
+}
+@endsalt

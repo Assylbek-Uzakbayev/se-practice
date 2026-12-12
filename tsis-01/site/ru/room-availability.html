@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Учебный проект проверяет, свободна ли аудитория в заданный промежуток. Если он превышает 120 минут, интерфейс поясняет ограничение и предлагает следующий шаг.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Проверка доступности аудитории — Асылбек</title>
+  <link rel="stylesheet" href="../assets/style.css?v=portfolio-3">
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к основному содержанию</a>
+  <header class="header wrap">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">AU</span>Асылбек</a>
+    <nav aria-label="Основная навигация" class="primary"><a href="./#projects">Все проекты</a><a href="./#contact">Контакты</a></nav>
+    <nav aria-label="Язык сайта" class="locales"><a href="../kk/room-availability.html" hreflang="kk" lang="kk">Қазақша</a><a href="../ru/room-availability.html" hreflang="ru" lang="ru" aria-current="page">Русский</a><a href="../en/room-availability.html" hreflang="en" lang="en">English</a></nav>
+  </header>
+  <main class="wrap case-page" id="main" tabindex="-1">
+    <a href="./#projects" class="back-link"><span aria-hidden="true">←</span> Все проекты</a>
+    <div class="case-header">
+      <p class="eyebrow">React · Vitest</p>
+      <h1>Проверка доступности аудитории</h1>
+      <p class="lead">Учебный проект проверяет, свободна ли аудитория в заданный промежуток. Если он превышает 120 минут, интерфейс поясняет ограничение и предлагает следующий шаг.</p>
+    </div>
+    <figure class="project-window case-window">
+      <figcaption><span class="window-controls" aria-hidden="true"></span>Room Availability</figcaption>
+      <img src="../assets/projects/room-check.png" alt="На экране проверки аудитории показан отказ для запроса на 121 минуту." width="1280" height="1296">
+    </figure>
+    <div class="experience case-notes">
+      <article><h2>Задача</h2><p>Для запроса аудитории дольше 120 минут исходное сообщение не показывало выбранную длительность и не подсказывало, что делать.</p></article>
+      <article><h2>Решение</h2><p>Сообщение показывает запрошенную 121 минуту и лимит в 120 минут. Регрессионный тест проверяет новый текст и прежнее решение по бронированию.</p></article>
+      <article><h2>Результат</h2><p>В ветке с исправлением прошли 32 теста. Решения по бронированию остались прежними. Код, тесты и доказательства доступны в GitHub PR.</p></article>
+    </div>
+    <a class="button" href="https://github.com/Assylbek-Uzakbayev/se-practice/pull/14">Открыть код проверки аудиторий <span aria-hidden="true">→</span></a>
+  </main>
+  <footer class="wrap footer" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">Конфиденциальность</h2><p>У сайта нет форм, регистрации и собственных средств аналитики. При переходе на GitHub применяется его политика конфиденциальности.</p>
+  </footer>
+</body>
+</html>
